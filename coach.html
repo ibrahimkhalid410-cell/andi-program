@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coach · Team Coach Ibrahim</title>
+<style>
+:root{--bg:#eceff2;--card:#fff;--ink:#14181d;--mute:#56606b;--line:#cfd6dd;--go:#c04d0a;--bad:#d3182c;--warn:#ffc233;--good:#25c97e;--ok:#0b7a4b;--r:12px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+main,header{max-width:560px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+header a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}
+h1{font-size:clamp(34px,10vw,48px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 10px;text-wrap:balance}h2{font-size:21px;margin:0 0 8px}p{margin:0 0 12px}
+section{background:var(--card);border-radius:var(--r);padding:18px;margin-top:16px}
+button,.btn{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:50px;border-radius:var(--r);border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:12px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:8px}
+button.go{background:var(--go);border-color:var(--go);color:#fff}button.sm{width:auto;min-height:44px;margin:0;padding:8px 14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
+.mute{color:var(--mute);font-size:15px}.row{display:flex;gap:8px}.row>*{flex:1}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}.days button{padding:0;margin:0;min-height:46px;font-size:15px}.days [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+label{display:block;font-weight:600;margin-top:12px}select,input{font:inherit;width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:var(--r);padding:8px 12px;background:#fff;color:var(--ink);margin-top:4px}
+ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var(--line)}
+#cam{position:fixed;inset:0;background:#000;color:#fff;z-index:9}#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.mir{transform:scaleX(-1)}
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 14px 40px;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(#000a,#0000);pointer-events:none}
+#cnt{font-size:104px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}#cnt small{font-size:30px;opacity:.75;margin-left:4px}
+#side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:auto}#side button{min-height:44px;width:auto;margin:0;padding:8px 14px;background:#000a;color:#fff;border-color:#fff6}
+#pts{font-size:34px;font-weight:800;line-height:1;text-align:right;font-variant-numeric:tabular-nums}#pts small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
+#stk{background:var(--good);color:#04150d;font-weight:800;font-size:16px;border-radius:99px;padding:5px 12px}
+#bar{position:absolute;right:14px;top:30%;height:34%;width:14px;border-radius:99px;background:#0009;border:1.5px solid #fff8}#fill{position:absolute;left:0;right:0;top:0;height:0;border-radius:99px;background:#fff}#fill.ok{background:var(--good)}
+#bar::after{content:"";position:absolute;left:-7px;right:-7px;top:87%;height:4px;border-radius:9px;background:var(--good)}#bar span{position:absolute;right:26px;top:87%;transform:translateY(-50%);font-size:13px;font-weight:700;text-shadow:0 1px 5px #000}
+#low{position:absolute;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom))}
+.dots{display:flex;flex-wrap:wrap;gap:6px}.dots i{font-style:normal;font-size:14px;font-weight:800;min-width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--good);color:#04150d}.dots i.a{background:var(--warn);color:#241900}.dots i.r{background:var(--bad);color:#fff}
+#cue{margin-top:8px;background:#000c;border-radius:var(--r);padding:12px 14px;font-size:25px;line-height:1.15;font-weight:800;text-align:center;color:#fff}#cue small{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+#cue.r{background:var(--bad)}#cue.a{background:var(--warn);color:#241900}#cue.g{background:var(--good);color:#04150d}
+#cam.red::after{content:"";position:absolute;inset:0;border:10px solid var(--bad);pointer-events:none;animation:pu .5s infinite alternate}@keyframes pu{to{opacity:.45}}
+#cb{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}#cb button{margin:0}#cam.voice #bar,#cam.voice #pts,#cam.voice #low .dots{display:none}
+#vwB{margin-bottom:10px}body.focus #head,body.focus #sub,body.focus #acts,body.focus #camP,body.focus #exB,body.focus .day{display:none}body.focus #camH{font-size:30px;line-height:1.1}#seti{font-weight:700;color:var(--go);margin:0}
+#lg{background:var(--bg);border-radius:var(--r);padding:12px 14px;margin-top:14px}#lg p{margin:0;font-weight:600}#lg label{margin-top:8px}
+.watch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.watch span{background:var(--bg);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:600}
+#res{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}.sc{display:flex;align-items:baseline;gap:10px;margin:12px 0}.sc b{font-size:60px;line-height:1;font-weight:800;letter-spacing:-.03em}.sc span{font-weight:600}
+.sc+.dots{margin-bottom:14px}.flt{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}.flt img{width:104px;border-radius:8px;display:block}.flt b{display:block}.flt b.r{color:var(--bad)}.flt p{margin:2px 0 0}.flt .noi{grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){#cam.red::after{animation:none}}
+</style></head><body>
+<header><a href="#" data-t="back" onclick="parent.postMessage('closeCoach','*');return false"></a><button class="sm" id="lang"></button></header>
+<main>
+<h1 id="head"></h1><p id="sub"></p><div id="acts"></div>
+<section><p id="seti"></p><h2 id="camH"></h2><p id="camP" data-t="camP"></p>
+<div id="exB"><label for="ex" data-t="exL"></label><select id="ex"></select></div><p id="lvl" style="margin:10px 0 4px;font-weight:600"></p><div class="watch" id="watch"></div><div id="vwB"><label for="vw" data-t="vwL"></label><select id="vw"><option value="0" data-t="vw0"></option><option value="1" data-t="vw1"></option></select></div><p class="mute" id="setup"></p>
+<div class="row"><div id="repB"><label for="reps" data-t="repL"></label><input id="reps" type="number" inputmode="numeric" min="1" max="30" value="8"></div>
+<div id="faceB"><label for="face" data-t="faceL"></label><select id="face"></select></div></div>
+<button class="go" id="start"></button><button id="demo" data-t="demo"></button><p class="mute" id="err" role="alert" style="margin-top:10px"></p>
+<div id="res" hidden></div><p class="mute" id="priv" data-t="priv"></p></section>
+<section class="day"><h2 data-t="planT"></h2><p data-t="planP"></p><div class="days" id="days"></div>
+<label for="time" data-t="timeL"></label><input id="time" type="time"><button id="ics" data-t="ics"></button></section>
+<section class="day"><h2 data-t="progT"></h2><p id="prog"></p><ul id="log"></ul></section>
+</main>
+<div id="cam" hidden><video id="v" playsinline muted></video><canvas id="cv"></canvas><div id="hud"><div id="cnt">0</div><div id="side"><button id="snd"></button><div id="pts"></div><div id="stk" hidden></div></div></div>
+<div id="bar" aria-hidden="true"><div id="fill"></div><span data-t="goalL"></span></div><div id="low"><div class="dots" id="dots"></div><div id="cue" aria-live="polite"></div></div>
+<div id="cb"><button id="pain" data-t="pain"></button><button class="go" id="end" data-t="end"></button></div></div>
+<script type="module">
+/* Settings Ibrahim can change */
+const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL=m=>`https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_${m}/float16/1/pose_landmarker_${m}.task`;
+const COACH_WHATSAPP='201005707565'; // e.g. '201234567890'. Empty: the user picks the contact.
+const REST=90;
+/* l: 2 = form check, 1 = counts reps and range, 0 = voice only.
+ k = what is measured. start/end: rep begins/ends. target: full range. ignore: small movement.
+ chk: faults watched in every camera frame (see F and CHECK). ecc: which half of the rep is the lowering ('in' = first, 'out' = second).
+ inv: rep starts in the bent position (value = inv - angle). short: tip when range is missing. */
+const EX={
+ chest:{n:['Brustpresse','Chest press'],l:1,k:'elbow',inv:250,start:140,end:150,target:100,ignore:125,view:2,short:'reach',chk:['pad'],ecc:'out'},
+ pulldown:{n:['Latzug','Lat pulldown'],l:1,k:'elbows',start:140,end:150,target:100,ignore:120,view:1,short:'pull',chk:['even','tilt'],ecc:'out'},
+ press:{n:['Schulterdrücken','Shoulder press'],l:2,k:'press',inv:250,start:145,end:155,target:98,ignore:130,view:1,short:'lock',chk:['even','stack','tilt'],ecc:'out'},
+ row:{n:['Rudern am Kabel','Seated cable row'],l:1,k:'elbow',start:140,end:150,target:100,ignore:120,view:2,short:'pull',chk:['sway'],ecc:'out'},
+ fly:{n:['Butterfly','Pec fly'],l:1,k:'fly',start:140,end:155,target:75,ignore:110,view:1,short:'close',chk:['even','tilt'],ecc:'out'},
+ squat:{n:['Kniebeuge','Back squat'],l:2,k:'knee',start:148,end:158,target:105,ignore:138,view:0,short:'deep',lean:55,chk:['chest','hips','heels'],ecc:'in'},
+ squatf:{n:['Kniebeuge von vorne','Squat, front view'],l:2,k:'front',start:148,end:158,target:112,ignore:138,view:4,short:'deep',chk:['cave','shift','tilt'],ecc:'in'},
+ rdl:{n:['Rumänisches Kreuzheben','Romanian deadlift'],l:2,k:'hip',start:148,end:158,target:120,ignore:140,view:0,short:'hinge',chk:['knee','bar'],ecc:'in'},
+ split:{n:['Bulgarian Split Squat','Bulgarian split squat'],l:2,k:'knee',one:1,start:140,end:150,target:108,ignore:130,view:0,short:'deep',lean:40,chk:['tall','heels'],ecc:'in'},
+ pallof:{n:['Pallof Press','Pallof press'],l:0,pace:4,tip:'tPal'},
+ curl:{n:['Beinbeuger','Leg curl'],l:1,k:'knee',start:140,end:150,target:100,ignore:120,view:0,short:'heel',chk:[],ecc:'out'},
+ calf:{n:['Wadenheben stehend','Standing calf raise'],l:0,pace:3,tip:'tCalf'},
+ bike:{n:['Velo-Intervalle','Bike intervals'],l:0,seg:Array.from({length:5},()=>[['sHard',20],['sEasy',40]]).flat()},
+ throw:{n:['Medizinball-Rotationswurf','Med-ball rotational throw'],l:0,pace:5,tip:'tRot'},
+ jump:{n:['Box Jump','Box jump'],l:0,pace:8,tip:'tJump'},
+ trap:{n:['Trap-Bar-Kreuzheben','Trap-bar deadlift'],l:2,k:'hip',inv:320,start:195,end:205,target:162,ignore:180,view:0,short:'stand',chk:['hips']},
+ incline:{n:['Schrägbankdrücken','Incline dumbbell press'],l:1,k:'elbow',start:140,end:150,target:100,ignore:120,view:2,short:'low',chk:['stack','pad'],ecc:'in'},
+ pullup:{n:['Klimmzüge','Pull-ups'],l:1,k:'elbows',start:140,end:150,target:95,ignore:120,view:3,short:'high',chk:['even','tilt'],ecc:'out'},
+ lunge:{n:['Ausfallschritt rückwärts','Reverse lunge'],l:2,k:'knee',both:1,start:145,end:158,target:108,ignore:135,view:0,short:'deep',lean:35,chk:['tall'],ecc:'in'},
+ chop:{n:['Woodchop am Kabel','Cable woodchop'],l:0,pace:4,tip:'tRot'},
+ farmer:{n:['Farmer Carry','Farmer carry'],l:0,seg:[['sCarry',30],['sRest',60],['sCarry',30],['sRest',60],['sCarry',30]]},
+ bench:{n:['Bankdrücken','Bench press'],l:1,k:'elbow',start:140,end:150,target:100,ignore:120,view:2,short:'low',chk:['stack','butt'],ecc:'in'},
+ slrdl:{n:['Einbeiniges Kreuzheben','Single-leg RDL'],l:2,k:'hip',one:1,start:148,end:158,target:125,ignore:140,view:0,short:'hinge',chk:['knee'],ecc:'in'},
+ raise:{n:['Knieheben im Hang','Hanging knee raise'],l:1,k:'hip',start:145,end:155,target:105,ignore:132,view:0,short:'kneeup',chk:['swingy'],ecc:'out'},
+ swing:{n:['Kettlebell Swings','Kettlebell swings'],l:1,k:'hip',start:145,end:158,target:130,ignore:138,view:0,short:'hinge',chk:['squatty','armsup']},
+ pushup:{n:['Liegestütze','Push-ups'],l:2,k:'elbow',start:140,end:150,target:100,ignore:120,view:0,short:'low',line:1,chk:['sag','pike'],ecc:'in'},
+ emom:{n:['EMOM, 8 Minuten','EMOM, 8 minutes'],l:0,seg:Array.from({length:8},(_,i)=>[i%2?'sPush':'sSwing',60])}};
+/* The sessions come from plan.js: the main page sends them in the 'init' message below. */
+let LIST=[{title:'',items:Object.keys(EX).filter(k=>k!='squatf').map(ex=>({ex,reps:8}))}],focus=false,seti=null,part=null,linked=false;
+const T={
+back:['‹ Zum Programm','‹ Back to program'],
+hToday:['Heute wird trainiert.','You train today.'],sToday:['Um {t} Uhr. Lust ist keine Bedingung, hingehen reicht.','At {t}. You don’t need to feel like it, you just need to show up.'],
+sMiss:['Um {t} Uhr. Das letzte Mal ist ausgefallen, zweimal hintereinander gibt es nicht.','At {t}. You missed the last one. We never miss twice in a row.'],
+hGo:['Los geht’s.','Let’s go.'],sGo:['Aufwärmen, dann Satz für Satz. Bei Unsicherheit die Kamera einschalten.','Warm up, then set by set. Not sure about a move? Turn on the camera.'],
+hShort:['Kurz ist auch trainiert.','Short still counts.'],sShort:['Aufwärmen und zwei Übungen, 20 Minuten. Danach darfst du gehen.','Warm-up and two exercises, 20 minutes. Then you may leave.'],
+hDone:['Erledigt. Stark.','Done. Strong.'],sDone:['Nächstes Training: {n}.','Next session: {n}.'],
+hRest:['Heute ist Pause.','Today is a rest day.'],hSick:['Heute erholst du dich.','Today you recover.'],sSick:['Das zählt nicht als Ausfall. Bei starken oder anhaltenden Beschwerden zum Arzt.','This is not a missed session. See a doctor if it is severe or does not go away.'],
+aGo:['Ich gehe jetzt','I’m going now'],aNo:['Ich habe keine Lust','I don’t feel like it'],aSick:['Ich bin krank oder habe Schmerzen','I’m ill or in pain'],aDone:['Training erledigt','Training done'],aAny:['Trotzdem trainieren','Train anyway'],aProg:['Programm öffnen','Open program'],aMsg:['Ibrahim Bescheid geben','Tell Ibrahim'],aUndo:['Zurücksetzen','Undo'],
+mGo:['Hi Ibrahim, ich trainiere heute.','Hi Ibrahim, I’m training today.'],mDone:['Hi Ibrahim, Training erledigt.','Hi Ibrahim, training done.'],mSick:['Hi Ibrahim, ich kann heute nicht, ich bin krank oder habe Schmerzen. Wann holen wir es nach?','Hi Ibrahim, I can’t train today, I’m ill or in pain. When can we catch up?'],
+camT:['Coach beim Training','Coach during training'],vwL:['Blickwinkel','Camera angle'],vw0:['Seite: Tiefe, Oberkörper','Side: depth, torso'],vw1:['Vorne: Knie, Balance','Front: knees, balance'],fO:['Ohne Kamera','No camera'],aCam:['Kamera-Coach öffnen','Open the camera coach'],
+v4:['Handy hüfthoch gerade vor dir abstellen, 2 bis 3 Meter Abstand. Kopf bis Füsse müssen im Bild sein. Im Rack darf nichts die Knie verdecken.','Prop the phone at hip height straight in front of you, 2 to 3 metres away. Head to feet must be in frame. Nothing in the rack should hide your knees.'],
+setN:['Satz {i} von {n}','Set {i} of {n}'],setX:['Extra-Satz','Extra set'],side1:['Seite 1 fertig. Jetzt die andere Seite.','Side 1 done. Now the other side.'],other:['Andere Seite starten','Start the other side'],logd:['Im Plan eingetragen: Satz {i} von {n}','Added to your plan: set {i} of {n}'],logT:['Im Plan abgehakt.','Ticked off in your plan.'],logS:['Diese Session ist schon abgeschlossen. Der Satz zählt als freies Training.','This session is already finished. The set counts as free training.'],
+wKg:['Gewicht in kg','Weight in kg'],wKgP:['Gewicht in kg pro Hand','Weight in kg per hand'],nextX:['Weiter: {x}','Next: {x}'],allX:['Alle Übungen geschafft. Zum Abschliessen','All exercises done. Finish the session'],extra:['Noch ein Satz','One more set'],
+camP:['Alle Übungen aus deinem Programm. Wähle eine, der Coach begleitet dich durch den Satz.','Every exercise in your program. Pick one and the coach takes you through the set.'],
+exL:['Übung','Exercise'],repL:['Wiederholungen','Reps'],faceL:['Kamera','Camera'],fF:['Vorne','Front'],fB:['Hinten','Back'],startC:['Kamera starten','Start camera'],startV:['Übung starten','Start exercise'],
+l2:['Die Kamera zählt und meldet Fehler sofort. Darauf achtet sie:','The camera counts and flags mistakes right away. It watches:'],l1:['Die Kamera zählt und meldet, was sie von hier sehen kann:','The camera counts and flags what it can see from here:'],l0:['Hier führt dich die Stimme durch den Satz. Die Kamera zeigt dir dein Bild, beurteilt diese Übung aber nicht.','Your voice coach leads this one. The camera shows you your picture but does not judge this exercise.'],
+v2:['Handy auf Brusthöhe seitlich abstellen, etwa 2 Meter Abstand. Schulter, Ellbogen und Hand müssen frei sichtbar sein.','Place the phone at chest height to your side, about 2 metres away. Shoulder, elbow and hand must be clearly visible.'],
+v3:['Handy vor oder hinter dir abstellen, 2 bis 3 Meter Abstand. Beide Hände müssen auch an der Stange im Bild sein.','Place the phone in front of or behind you, 2 to 3 metres away. Both hands on the bar must be in frame.'],
+reach:['Arme weiter strecken','Reach further'],pull:['Weiter durchziehen','Pull all the way'],close:['Hände weiter zusammen','Bring your hands closer'],hinge:['Hüfte weiter nach hinten','Push your hips further back'],heel:['Fersen weiter heranziehen','Curl your heels in further'],stand:['Oben ganz aufrichten','Stand up fully'],low:['Etwas tiefer, wenn es schmerzfrei geht','A little lower, if pain-free'],high:['Höher ziehen','Pull higher'],kneeup:['Knie höher','Knees higher'],line:['Körper gerade halten','Keep your body in line'],
+tPal:['Langsam strecken, nicht mitdrehen','Press out slowly, don’t let it twist you'],tCalf:['Oben kurz halten, langsam runter','Pause at the top, lower slowly'],tRot:['Aus der Hüfte drehen','Turn from the hips'],tJump:['Nur springen, wenn du bereit bist. Weich landen, runter steigen','Jump only when ready. Land softly, step down'],
+sHard:['Vollgas','Go hard'],sEasy:['Locker','Easy'],sCarry:['Tragen, etwa 30 Meter','Carry, about 30 metres'],sRest:['Pause','Rest'],sSwing:['10 Swings, dann Pause','10 swings, then rest'],sPush:['8 Liegestütze, dann Pause','8 push-ups, then rest'],allD:['Geschafft','Finished'],resG:['{r} Wiederholungen mit der Stimme.','{r} reps with the voice coach.'],resT:['Intervalle geschafft.','Intervals finished.'],
+v0:['Handy hüfthoch abstellen, 2 bis 3 Meter Abstand, seitlich zur Kamera stehen. Kopf bis Füsse müssen im Bild sein.','Prop the phone at hip height, 2 to 3 metres away, and stand side-on. Head to feet must be in frame.'],
+v1:['Handy brusthoch abstellen, 2 Meter Abstand, zur Kamera schauen. Beide Hände müssen auch oben im Bild sein.','Prop the phone at chest height, 2 metres away, and face the camera. Both hands must stay in frame at the top.'],
+priv:['Das Video wird auf deinem Gerät ausgewertet und nicht gespeichert. Fehlerbilder verschwinden, wenn du den Coach schliesst. Die Hinweise sind grob: Rundrücken und Schmerzen erkennt die Kamera nicht. Übe neue Bewegungen zuerst leicht, schwere Sätze mit Ibrahim.','Video is analysed on your device and not saved. Mistake pictures are gone when you close the coach. Tips are rough: the camera cannot see a rounded back or pain. Learn new moves with light weight, and do heavy sets with Ibrahim.'],
+load:['Wird geladen …','Loading …'],eCam:['Kein Zugriff auf die Kamera. Erlaube sie in den Browser-Einstellungen und öffne die Seite über https.','No camera access. Allow it in your browser settings and open the page over https.'],eNet:['Die Bewegungserkennung konnte nicht geladen werden. Prüfe das Internet und versuche es nochmals.','Motion tracking could not load. Check your connection and try again.'],
+pos:['Geh in Position','Get into position'],go:['Los','Go'],frame:['Geh ganz ins Bild','Step fully into frame'],ready:['Bereit','Ready'],two:['Noch zwei','Two more'],good:['Sauber','Clean'],
+deep:['Etwas tiefer, wenn es schmerzfrei geht','A little deeper, if pain-free'],lock:['Arme oben ganz strecken','Reach full extension at the top'],fast:['Langsamer runter','Slower on the way down'],chest:['Brust höher','Chest up'],knee:['Knie weniger beugen, Hüfte nach hinten','Bend the knees less, push hips back'],tall:['Oberkörper aufrechter','Stay more upright'],even:['Beide Arme gleich hoch','Press both arms evenly'],
+pain:['Schmerz, stopp','Pain, stop'],end:['Satz beenden','End set'],painR:['Satz gestoppt. Mach diese Übung heute nicht weiter und sprich mit Ibrahim. Bei Brustschmerz, Atemnot oder Schwindel sofort medizinische Hilfe holen.','Set stopped. Leave this exercise for today and talk to Ibrahim. For chest pain, trouble breathing or dizziness, get medical help right away.'],
+demo:['Demo ohne Kamera ansehen','Watch a demo without camera'],demoL:['Demo','Demo'],goalL:['Ziel','Goal'],son:['Ton an','Sound on'],soff:['Ton aus','Sound off'],ptsL:['Technik','Form'],
+wRange:['Voller Weg','Full range'],wTempo:['Tempo beim Ablassen','Lowering speed'],turnS:['Dreh dich seitlich zur Kamera','Turn side-on to the camera'],turnF:['Schau gerade zur Kamera','Face the camera'],hold:['Passt. Bleib so','Good. Hold it'],
+half:['Zählt nicht','Doesn’t count'],halfF:['Geh den ganzen Weg','Go through the full range'],heavy:['Dreimal derselbe Fehler','Same mistake three times'],heavyF:['Mach es leichter oder beende den Satz','Go lighter or end the set'],slow:['Du wirst langsamer','You’re slowing down'],slowF:['Nur noch so viele, wie sauber gehen','Only as many as stay clean'],
+stk:['{n} sauber in Folge','{n} clean in a row'],scoreL:['von 100 Punkten Technik','out of 100 for form'],rec:['Neuer Bestwert bei dieser Übung.','New personal best on this exercise.'],up:['{n} Punkte besser als letztes Mal.','{n} points better than last time.'],down:['{n} Punkte weniger als letztes Mal.','{n} points below last time.'],
+inR:['In Wdh. {l}','In rep {l}'],allC:['Kein Fehler erkannt. Beim nächsten Satz genau so.','No mistakes seen. Do the next set the same way.'],sendS:['Satz an Ibrahim senden','Send set to Ibrahim'],again:['Nächster Satz','Next set'],pt:['Technik {q}','form {q}'],
+mSet:['Hi Ibrahim, {x}: {r} Wdh., Technik {q} von 100.','Hi Ibrahim, {x}: {r} reps, form {q} out of 100.'],mFlt:['Fehler: ','Mistakes: '],
+res:['{r} Wiederholungen, {c} davon sauber.','{r} reps, {c} of them clean.'],tip:['Nächster Satz: ','Next set: '],rest:['Pause: {s} s','Rest: {s} s'],restE:['Pause vorbei. Nächster Satz.','Rest is over. Next set.'],
+planT:['Deine Trainingstage','Your training days'],planP:['Trag sie in deinen Kalender ein. Er erinnert dich eine Stunde und zehn Minuten vorher.','Add them to your calendar. It reminds you one hour and ten minutes before.'],timeL:['Uhrzeit','Time'],ics:['In den Kalender übernehmen','Add to calendar'],
+progT:['Fortschritt','Progress'],prog:['Diese Woche {w} von {p}. Trainings insgesamt: {a}.','{w} of {p} this week. Total sessions: {a}.'],none:['Noch keine Sätze mit dem Coach.','No coached sets yet.'],bak:['Daten sichern','Back up data'],icsT:['Training','Training'],icsD:['Du gehst heute trainieren.','You are training today.']};
+const $=i=>document.getElementById(i);
+let S={lang:(navigator.language||'de').startsWith('de')?0:1,days:[2,5],time:'09:00',log:{},sets:[],since:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem('coach.v1')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('coach.v1',JSON.stringify(S))}catch{}};
+const t=(k,o={})=>T[k][S.lang].replace(/\{(\w)\}/g,(_,x)=>o[x]);
+const loc=()=>S.lang?'en-GB':'de-CH';
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+S.since??=key(new Date());
+let hush=0; // while a correction is being spoken, counting stays quiet
+function speak(s,cut,ms=0){if(S.mute||!('speechSynthesis'in window))return;const n=performance.now();if(!ms&&cut&&n<hush)return;hush=ms?n+ms:0;if(cut)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=S.lang?'en-US':'de-DE';speechSynthesis.speak(u)}
+const wa=m=>'https://wa.me/'+COACH_WHATSAPP+'?text='+encodeURIComponent(m);
+function nextDay(){for(let i=1;i<8;i++){const d=add(new Date(),i);if(S.days.includes(d.getDay()))return d.toLocaleDateString(loc(),{weekday:'long'})+', '+S.time}return '–'}
+function missed(){for(let i=1;i<8;i++){const d=add(new Date(),-i),k=key(d);if(k<S.since)return false;if(S.log[k])return false;if(S.days.includes(d.getDay()))return true}return false}
+function set(st){const k=key(new Date());if(st)S.log[k]=st;else delete S.log[k];save();draw()}
+function draw(){
+ document.documentElement.lang=S.lang?'en':'de';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=S.lang?'Deutsch':'English';
+ const now=new Date(),st=S.log[key(now)],plan=S.days.includes(now.getDay()),A=$('acts');A.replaceChildren();
+ const b=(k,f,c)=>{const e=document.createElement('button');e.textContent=t(k);e.className=c||'';e.onclick=f;A.append(e)},l=(k,h)=>{const e=document.createElement('a');e.className='btn';e.textContent=t(k);e.href=h;if(h[0]=='h'){e.target='_blank';e.rel='noopener'}A.append(e)};
+ const go=()=>{set('go');speak(t('hGo')+' '+t('sGo'),1)},no=()=>{set('short');speak(t('hShort')+' '+t('sShort'),1)};
+ const H=(h,s,o)=>{$('head').textContent=t(h);$('sub').textContent=t(s,o)};
+ if(st=='done'){H('hDone','sDone',{n:nextDay()});l('aMsg',wa(t('mDone')));b('aUndo',()=>set())}
+ else if(st=='go'||st=='short'){b('aCam',()=>$('camH').scrollIntoView({behavior:'smooth'}),'go');H(st=='go'?'hGo':'hShort',st=='go'?'sGo':'sShort');b('aDone',()=>{set('done');speak(t('hDone'),1)});b('aProg',()=>parent.postMessage('closeCoach','*'));l('aMsg',wa(t('mGo')));b('aSick',()=>set('sick'))}
+ else if(st=='sick'){H('hSick','sSick');l('aMsg',wa(t('mSick')));b('aUndo',()=>set())}
+ else if(plan){H('hToday',missed()?'sMiss':'sToday',{t:S.time});b('aGo',go,'go');b('aNo',no);b('aSick',()=>set('sick'))}
+ else{H('hRest','sDone',{n:nextDay()});b('aAny',go)}
+ const v=$('ex').value||'0-0';$('ex').replaceChildren(...LIST.map((l,i)=>{const g=document.createElement('optgroup');g.label=l.title;g.append(...l.items.map((x,j)=>new Option(EX[x.ex].n[S.lang],i+'-'+j)));return g}));$('ex').value=v;if($('ex').selectedIndex<0)$('ex').value='0-0';pick();
+ $('days').replaceChildren(...[1,2,3,4,5,6,0].map(d=>{const e=document.createElement('button');e.textContent=new Date(2026,1,1+d).toLocaleDateString(loc(),{weekday:'short'}).slice(0,2);e.setAttribute('aria-pressed',S.days.includes(d));e.onclick=()=>{S.days=S.days.includes(d)?S.days.filter(x=>x!=d):[...S.days,d];save();draw()};return e}));
+ $('time').value=S.time;$('ics').disabled=!S.days.length;
+ const mon=add(now,-((now.getDay()+6)%7));let w=0;for(let i=0;i<7;i++)if(S.log[key(add(mon,i))]=='done')w++;
+ $('prog').textContent=t('prog',{w,p:S.days.length,a:Object.values(S.log).filter(x=>x=='done').length});
+ $('log').replaceChildren(...(S.sets.length?S.sets.slice(-6).reverse().map(s=>new Date(s.d).toLocaleDateString(loc(),{day:'numeric',month:'short'})+' · '+EX[s.ex].n[S.lang]+' · '+(s.g?t(s.g=='t'?'resT':'resG',{r:s.r}):t('res',{r:s.r,c:s.c})+(s.q?' '+t('pt',{q:s.q})+'.':''))):[t('none')]).map(x=>{const e=document.createElement('li');e.textContent=x;return e}));
+}
+const sel=()=>{const[i,j]=$('ex').value.split('-');return LIST[i].items[j]};
+const effx=()=>{const x=sel().ex;return x=='squat'&&S.vw?'squatf':x};
+const up=m=>{if(linked)parent.postMessage(m,'*')};
+function pick(reps){const it=sel(),id=effx(),E=EX[id];if(reps)$('reps').value=it.reps||8;
+ $('camH').textContent=focus?EX[it.ex].n[S.lang]:t('camT');$('seti').textContent=focus&&seti?(seti.i<seti.n?t('setN',{i:seti.i+1,n:seti.n}):t('setX')):'';
+ $('vwB').hidden=it.ex!='squat';$('vw').value=S.vw?'1':'0';const fv=S.face||'user';$('face').replaceChildren(...['user','environment',...(E.l?[]:['off'])].map(v=>new Option(t(v=='user'?'fF':v=='off'?'fO':'fB'),v)));$('face').value=E.l&&fv=='off'?'user':fv;$('lvl').textContent=t('l'+E.l);$('demo').hidden=!DEMO[id];$('watch').hidden=!E.l;$('watch').replaceChildren(...(E.l?[...E.chk.map(k=>F[k].w[S.lang]),t('wRange'),...(E.ecc?[t('wTempo')]:[])]:[]).map(x=>{const e=document.createElement('span');e.textContent=x;return e}));$('setup').textContent=E.l?t('v'+E.view):E.tip?t(E.tip)+'.':'';$('repB').hidden=!!E.seg;$('priv').hidden=!E.l;$('start').textContent=t(E.l?'startC':'startV')}
+function dl(name,type,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
+$('ics').onclick=()=>{const c=['SU','MO','TU','WE','TH','FR','SA'],[h,m]=S.time.split(':').map(Number);let d=new Date();d.setHours(h,m,0,0);while(!S.days.includes(d.getDay())||d<new Date())d=add(d,1);
+ const f=x=>key(x).replace(/-/g,'')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00',al=n=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t('icsD'),'TRIGGER:-PT'+n+'M','END:VALARM'];
+ dl('training.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coach//DE','BEGIN:VEVENT','UID:'+Date.now()+'@coach','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(d),'DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+S.days.map(x=>c[x]).join(','),'SUMMARY:'+t('icsT'),'DESCRIPTION:'+t('icsD'),...al(60),...al(10),'END:VEVENT','END:VCALENDAR',''].join('\r\n'))};
+$('lang').onclick=()=>{S.lang^=1;save();draw();up({type:'lang',lang:S.lang})};$('time').onchange=e=>{if(e.target.value){S.time=e.target.value;save();draw()}};$('ex').onchange=()=>{part=null;seti=null;pick(1);const x=sel();if(x.key)up({type:'at',sid:x.sid,key:x.key})};
+$('vw').onchange=e=>{S.vw=+e.target.value;save();pick()};$('face').onchange=e=>{S.face=e.target.value;save()};
+
+/* ---------- faults ----------
+ s: 'r' = red flag, 'a' = yellow hint. w: what is watched, n: what is wrong, f: how to fix it, j: body points painted red */
+const F={
+ cave:{s:'r',w:['Knie über den Füssen','Knees over the feet'],n:['Knie fallen nach innen','Knees cave in'],f:['Knie nach aussen drücken','Push your knees out'],j:[23,24,25,26,27,28]},
+ shift:{s:'r',w:['Gewicht auf beiden Beinen','Weight on both legs'],n:['Du verlagerst zur Seite','You shift to one side'],f:['Gleich viel Druck auf beide Füsse','Same pressure on both feet'],j:[23,24,25,26,27,28]},
+ chest:{s:'r',w:['Oberkörperneigung','Torso angle'],n:['Oberkörper kippt nach vorn','Torso tips forward'],f:['Brust höher','Chest up'],j:[11,23]},
+ tall:{s:'r',w:['Aufrechter Oberkörper','Upright torso'],n:['Oberkörper kippt nach vorn','Torso tips forward'],f:['Oberkörper aufrechter','Stay more upright'],j:[11,23]},
+ hips:{s:'r',w:['Hüfte und Brust zusammen hoch','Hips and chest rise together'],n:['Hüfte schiesst zuerst hoch','Hips shoot up first'],f:['Brust und Hüfte zusammen heben','Lift chest and hips together'],j:[11,23,25]},
+ heels:{s:'r',w:['Fersen am Boden','Heels down'],n:['Ferse hebt ab','Heel lifts off'],f:['Druck auf die ganze Sohle','Push through the whole foot'],j:[25,27,29,31]},
+ knee:{s:'r',w:['Kniewinkel','Knee angle'],n:['Knie zu stark gebeugt','Knees bend too much'],f:['Knie ruhig, Hüfte nach hinten','Quiet knees, push hips back'],j:[23,25,27]},
+ bar:{s:'r',w:['Stange nah am Bein','Bar close to the legs'],n:['Stange zu weit weg','Bar drifts away'],f:['Stange nah ans Bein ziehen','Pull the bar in to your legs'],j:[11,13,15]},
+ even:{s:'r',w:['Beide Arme gleich','Both arms even'],n:['Ein Arm ist höher','One arm is higher'],f:['Beide Arme gleich hoch','Move both arms evenly'],j:[13,14,15,16]},
+ tilt:{s:'r',w:['Schultern waagrecht','Level shoulders'],n:['Du kippst zur Seite','You lean to one side'],f:['Schultern waagrecht halten','Keep your shoulders level'],j:[11,12,23,24]},
+ stack:{s:'r',w:['Hand über Ellbogen','Hands over elbows'],n:['Unterarm steht schräg','Forearm is slanted'],f:['Hand über den Ellbogen','Stack hand over elbow'],j:[13,14,15,16]},
+ pad:{s:'r',w:['Rücken am Polster','Back on the pad'],n:['Rücken löst sich vom Polster','Back comes off the pad'],f:['Rücken ans Polster','Press your back into the pad'],j:[11,23]},
+ butt:{s:'r',w:['Po auf der Bank','Hips on the bench'],n:['Po hebt ab','Hips lift off'],f:['Po bleibt auf der Bank','Keep your hips on the bench'],j:[11,23,25]},
+ sway:{s:'r',w:['Ruhiger Oberkörper','Still torso'],n:['Du holst Schwung','You use momentum'],f:['Oberkörper ruhig, nur die Arme ziehen','Still torso, pull with the arms'],j:[11,23]},
+ swingy:{s:'r',w:['Kein Schwung','No swinging'],n:['Du schwingst','You are swinging'],f:['Kurz ruhig hängen, dann hoch','Hang still, then lift'],j:[11,23]},
+ sag:{s:'r',w:['Körper in einer Linie','Body in line'],n:['Hüfte hängt durch','Hips sag'],f:['Bauch und Po fest','Brace abs and glutes'],j:[11,23,25,27]},
+ pike:{s:'r',w:['Po nicht zu hoch','Hips not too high'],n:['Po zu hoch','Hips too high'],f:['Hüfte tiefer, Körper gerade','Lower your hips, straight body'],j:[11,23,25,27]},
+ squatty:{s:'a',w:['Hüfte statt Knie','Hinge, not squat'],n:['Zu viel Kniebeuge','Too much squat'],f:['Hüfte nach hinten, Knie weniger beugen','Hips back, bend the knees less'],j:[23,25,27]},
+ armsup:{s:'a',w:['Kugel bis Schulterhöhe','Bell to shoulder height'],n:['Kugel zu hoch','Bell too high'],f:['Nur bis Schulterhöhe','Stop at shoulder height'],j:[11,13,15]},
+ fast:{s:'a',n:['Zu schnell abgelassen','Lowered too fast'],f:['Langsamer ablassen','Lower it slower'],j:[]}};
+/* range tips are yellow hints too: the text comes from T[E.short] */
+const RNG=['Weg zu kurz','Range too short'];
+const flt=(k,E)=>F[k]||{s:'a',n:RNG,f:T[k],j:[]};
+/* x = live values, r = current rep, E = exercise. First number: how many ms the fault must last. */
+const CHECK={
+ cave:[200,x=>x.cave<Math.min(.85,x.cave0*.9)],shift:[300,x=>x.shift>.4],
+ chest:[250,(x,r,E)=>x.lean>E.lean],tall:[250,(x,r,E)=>x.lean>E.lean],
+ hips:[200,(x,r,E)=>E.inv?x.lean-r.x0.lean>12&&x.knee-r.x0.knee>15:x.lean-r.x.lean>12&&x.f>r.min+12],
+ heels:[300,x=>x.heel>.13],knee:[250,x=>x.knee<120],bar:[300,x=>x.bar>.38],
+ even:[250,x=>x.even>.35],tilt:[300,x=>x.tilt>11],stack:[300,x=>x.fore>32],
+ pad:[200,(x,r)=>r.hi-r.lo>14],butt:[200,(x,r)=>r.hi-r.lo>12],sway:[150,(x,r)=>r.hi-r.lo>25],
+ swingy:[250,x=>x.lean>28],sag:[250,x=>x.line<157&&x.off>0],pike:[250,x=>x.line<157&&x.off<0],
+ squatty:[150,x=>x.knee<100],armsup:[120,x=>x.up>.3]};
+
+/* ---------- movement analysis ---------- */
+const DEG=180/Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const ang=(a,b,c)=>{const r=Math.abs(Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x))*DEG;return r>180?360-r:r};
+function analyzer(id){const E=EX[id],two=E.k=='front'||E.k=='press'||E.k=='elbows'||E.k=='fly';let f=null,rep=null,side=null,lost=0,armed=false,heel0=null,cave0=null,act={},best=0,n=0;
+ const need=E.k=='front'?[11,12,23,24,25,26,27,28]:two?[11,12,13,14,15,16]:E.k=='elbow'?(E.line?[11,13,15,23,27]:[11,13,15]):E.k=='hip'&&E.l==1?[11,23,25]:[11,23,25,27];
+ const pts=(lm,w,h)=>lm&&lm.map(q=>({x:q.x*w,y:q.y*h,v:q.visibility??1}));
+ const okp=(p,w,h)=>(...i)=>!!p&&i.every(k=>p[k].v>.5&&p[k].x>=0&&p[k].x<=w&&p[k].y>=0&&p[k].y<=h);
+ const pickSide=p=>{const vis=s=>need.reduce((a,k)=>a+(p?p[k+s].v:0),0);return vis(0)>=vis(1)?0:1};
+ const clear=()=>{rep=null;act={}};
+ return{
+ /* before the set: is everything in frame and is the angle right? */
+ see(lm,w,h){const p=pts(lm,w,h),ok=okp(p,w,h);if(!p)return'frame';const s=pickSide(p);if(!ok(...need.map(k=>two?k:k+s)))return'frame';
+  if(p[11].v>.3&&p[12].v>.3&&ok(23+s)){const q=dist(p[11],p[12])/Math.max(1,dist(p[11+s],p[23+s]));if(!two&&q>.6)return'turnS';if(two&&q<.35)return'turnF'}return''},
+ /* body points to paint red */
+ joints:k=>(F[k]?.j||[]).map(i=>two?i:i%2?i+side:-1).filter(i=>i>0),
+ push(lm,w,h,now){const p=pts(lm,w,h),ok=okp(p,w,h),A=(a,b,c)=>ang(p[a],p[b],p[c]);let m;const x={};
+  if(two){if(!ok(...need))return miss(now);
+   const sw=Math.max(1,Math.abs(p[11].x-p[12].x));
+   if(E.k=='press'&&(p[15].y>p[11].y+h*.08||p[16].y>p[12].y+h*.08)||E.k=='elbows'&&p[15].y>p[23].y&&p[16].y>p[24].y){clear();f=null;armed=false;return{ready:true}}
+   x.tilt=Math.atan2(Math.abs(p[11].y-p[12].y),sw)*DEG;
+   if(E.k=='front'){const mid=(a,b,c)=>(p[a][c]+p[b][c])/2,hw=Math.max(1,Math.abs(p[23].x-p[24].x));
+    /* seen from the front the thigh gets shorter as you go down: 180 = standing, about 110 = thighs near parallel */
+    m=60+120*Math.max(0,Math.min(1.1,(mid(25,26,'y')-mid(23,24,'y'))/Math.max(1,mid(27,28,'y')-mid(25,26,'y'))));
+    x.cave=Math.abs(p[25].x-p[26].x)/Math.max(1,Math.abs(p[27].x-p[28].x));x.shift=Math.abs(mid(23,24,'x')-mid(27,28,'x'))/hw}
+   else{m=E.k=='fly'?Math.min(200,dist(p[15],p[16])/sw*50):E.k=='press'?Math.max(A(11,13,15),A(12,14,16)):(A(11,13,15)+A(12,14,16))/2;
+   x.even=Math.abs(p[15].y-p[16].y)/sw;
+   x.fore=Math.max(...[0,1].map(s=>Math.atan2(Math.abs(p[15+s].x-p[13+s].x),p[13+s].y-p[15+s].y)*DEG))}}
+  else{if(!rep||side==null){side=pickSide(p);if(E.one&&ok(27,28)&&Math.abs(p[27].y-p[28].y)>h*.04)side=p[27].y>p[28].y?0:1}
+   const s=side;if(!ok(...need.map(k=>k+s)))return miss(now);
+   const sh=p[11+s],hp=p[23+s],kn=p[25+s],an=p[27+s],el=p[13+s],wr=p[15+s];
+   if(ok(23+s)){x.sl=Math.atan2(sh.x-hp.x,hp.y-sh.y)*DEG;x.lean=Math.abs(x.sl);const to=Math.max(1,dist(sh,hp));if(ok(15+s))x.up=(sh.y-wr.y)/to;
+    if(ok(15+s,25+s,27+s)&&wr.y>hp.y){const[a,b]=wr.y<kn.y?[hp,kn]:[kn,an],u=Math.min(1,Math.max(0,(wr.y-a.y)/((b.y-a.y)||1)));x.bar=Math.abs(wr.x-(a.x+(b.x-a.x)*u))/to}}
+   if(ok(13+s,15+s))x.fore=Math.atan2(Math.abs(wr.x-el.x),el.y-wr.y)*DEG;
+   if(ok(23+s,25+s,27+s))x.knee=A(23+s,25+s,27+s);
+   if(ok(25+s,27+s,29+s,31+s))x.hr=(p[31+s].y-p[29+s].y)/Math.max(1,dist(kn,an));
+   if(E.k=='elbow'){m=A(11+s,13+s,15+s);if(E.line){x.line=A(11+s,23+s,27+s);x.off=hp.y-(sh.y+(an.y-sh.y)*(hp.x-sh.x)/((an.x-sh.x)||1))}}
+   else{m=E.k=='hip'?A(11+s,23+s,25+s):x.knee;if(E.both&&ok(24-s,26-s,28-s))m=Math.min(m,A(24-s,26-s,28-s))}}
+  if(E.inv)m=E.inv-m;
+  lost=0;f=f==null?m:f*.5+m*.5;x.f=f;
+  if(!rep&&f>E.end&&x.hr!=null)heel0=heel0==null?x.hr:heel0*.9+x.hr*.1;
+  if(!rep&&f>E.end&&x.cave!=null)cave0=cave0==null?x.cave:cave0*.9+x.cave*.1;x.cave0=cave0??1;
+  if(heel0!=null)x.heel=x.hr-heel0;
+  const out={ready:true,p:Math.max(0,Math.min(1.15,(E.end-f)/(E.end-E.target)))};
+  if(!rep){if(f>E.end)armed=true;if(armed&&f<E.start)rep={t0:now,min:f,x,x0:x,lo:1e9,hi:-1e9,log:[],bad:new Set()};else return out}
+  if(now-rep.t0>12000){clear();armed=false;return out}
+  if(f<rep.min){rep.min=f;rep.x=x}rep.log.push([now,f]);
+  if(x.sl!=null){rep.lo=Math.min(rep.lo,x.sl);rep.hi=Math.max(rep.hi,x.sl)}
+  /* live faults: must last a moment, so one shaky frame is not a red flag */
+  out.on=[];out.fresh=[];
+  for(const k of E.chk){const[ms,test]=CHECK[k],a=act[k]??={t:0};if(test(x,rep,E)){a.t||=now;if(now-a.t>=ms){out.on.push(k);if(!rep.bad.has(k)){rep.bad.add(k);out.fresh.push(k)}}}else a.t=0}
+  if(f>E.end){const r=rep;clear();
+   if(r.min>E.ignore){out.half=r.min<E.start-4&&now-r.t0>400;return out}
+   const near=r.log.filter(q=>q[1]<r.min+8),a=near[0][0]-r.t0,b=now-near.at(-1)[0];
+   const bad=[...r.bad];if(r.min>E.target)bad.push(E.short);else if(E.ecc&&(E.ecc=='in'?a:b)<(E.inv?150:450))bad.push('fast'); // inv: only part of the way is measured
+   if(E.ecc){const c=E.ecc=='in'?b:a;n++;if(n<=2)best=best?Math.min(best,c):c;else out.slow=c>best*1.6&&c-best>500}
+   const s=bad.map(k=>flt(k,E).s);out.rep=true;out.bad=bad.sort((a,b)=>flt(b,E).s>flt(a,E).s?1:-1);
+   out.q=Math.max(20,100-s.reduce((v,z)=>v+(z=='r'?35:12),0));out.lvl=s.includes('r')?'r':s.length?'a':'g'}
+  return out}};
+ function miss(now){lost=lost||now;if(now-lost>800){clear();f=null;armed=false;return{lost:true}}return{}}}
+
+/* ---------- demo: a stick figure that makes mistakes on purpose, run through the same analysis ---------- */
+const DEMO=(()=>{
+ const P=(x,y)=>({x,y}),pol=(a,l,d)=>P(a.x+l*Math.sin(d/DEG),a.y-l*Math.cos(d/DEG)),mix=(a,b,u)=>a+(b-a)*u;
+ const ik=(a,b,l,sg)=>{const d=Math.min(2*l-.001,Math.max(.02,dist(a,b))),k=Math.sqrt(l*l-d*d/4),ux=(b.x-a.x)/d,uy=(b.y-a.y)/d;return P((a.x+b.x)/2-uy*k*sg,(a.y+b.y)/2+ux*k*sg)};
+ const out=(o,sc,cx,cy)=>Array.from({length:33},(_,i)=>{const q=o[i]||o[i-1]||o[0];return{x:.47+(q.x-cx)*sc*.86/720,y:.46+(q.y-cy)*sc*.86/1280,visibility:o[i]?1:o[i-1]?.8:.9}});
+ const legs=(a,b,l,lift=0)=>{const an=P(0,-lift),kn=pol(an,.25,a),hp=pol(kn,.25,-b),sh=pol(hp,.3,l);return{an,kn,hp,sh,o:{0:pol(sh,.13,l),11:sh,23:hp,25:kn,27:an,29:P(-.04,.03-lift*1.3),31:P(.09,.03)}}};
+ return{
+ squatf:{plan:['','cave','','shift','short',''],pose(u,k){if(k=='short')u*=.62;const o={},ky=-.25*mix(1,.85,u),hy=ky-.25*mix(1,.28,u),sy=hy-.3*mix(1,.85,u),dx=k=='shift'?.06*u:0;for(const s of[0,1]){const g=s?-1:1;o[11+s]=P(.1*g+dx,sy);o[13+s]=P(.14*g+dx,sy+.12);o[15+s]=P(.12*g+dx,sy+.01);o[23+s]=P(.062*g+dx,hy);o[25+s]=P(mix(.088,k=='cave'?.05:.15,u)*g,ky);o[27+s]=P(.11*g,0);o[29+s]=P(.11*g,.02);o[31+s]=P(.135*g,.035)}o[0]=P(dx,sy-.13);return out(o,1150,0,-.42)}},
+ squat:{plan:['','chest','','heels','short',''],pose(u,k){if(k=='short')u*=.52;const L=legs(mix(2,34,u),mix(2,84,u),mix(4,k=='chest'?68:40,u),k=='heels'?.055*u:0);L.o[15]=pol(L.sh,.05,60);L.o[13]=P(L.sh.x-.01,L.sh.y+.13);return out(L.o,1150,0,-.42)}},
+ rdl:{plan:['','bar','','knee','short',''],pose(u,k){if(k=='short')u*=.62;const L=legs(mix(1,k=='knee'?38:2,u),mix(2,k=='knee'?40:22,u),mix(2,68,u));const y=Math.min(L.sh.y+.27,-.06),t=y<L.kn.y?(y-L.hp.y)/(L.kn.y-L.hp.y):(y-L.kn.y)/(0-L.kn.y),lx=y<L.kn.y?mix(L.hp.x,L.kn.x,t):mix(L.kn.x,0,t);L.o[15]=P(lx+(k=='bar'?mix(.03,.2,u):.03),y);L.o[13]=P((L.sh.x+L.o[15].x)/2,(L.sh.y+y)/2);return out(L.o,1150,0,-.42)}},
+ pushup:{plan:['','sag','','pike','short',''],pose(u,k){if(k=='short')u*=.36;const an=P(-.4,0),wr=P(.2,.02),sh=P(.17,mix(-.265,-.12,u)),o={11:sh,15:wr,27:an};const off=k=='sag'?.1:k=='pike'?-.12:0,on=t=>P(mix(sh.x,an.x,t),mix(sh.y,an.y,t));o[23]=on(.42);o[23].y+=off*(.4+.6*u);o[25]=on(.7);o[25].y+=off*.5;o[13]=ik(sh,wr,.145,1);o[0]=P(sh.x+.11,sh.y-.03);o[29]=P(-.44,-.02);o[31]=P(-.4,.03);return out(o,980,-.1,-.1)}},
+ press:{plan:['','even','','tilt','short',''],pose(u,k){if(k=='short')u*=.8;const o={0:P(0,-.13)},t=k=='tilt'?.03*u:0;for(const s of[0,1]){const g=s?-1:1,sh=P(.1*g,-t*g),up=u*(k=='even'&&s?.65:1),wr=P(mix(.165,.13,up)*g,mix(-.02,-.286,up)-t*g);o[11+s]=sh;o[15+s]=wr;o[13+s]=ik(sh,wr,.145,g);o[23+s]=P(.065*g,.3);o[25+s]=P(.09*g,.5);o[27+s]=P(.09*g,.72)}return out(o,1100,0,.12)}},
+ row:{plan:['','sway','','short','sway',''],pose(u,k){if(k=='short')u*=.42;const hp=P(-.12,0),l=k=='sway'?mix(22,-22,u):mix(4,-3,u),sh=pol(hp,.3,l),wr=P(sh.x+mix(.27,.07,u),sh.y+mix(.1,.17,u)),o={0:pol(sh,.13,l),11:sh,23:hp,15:wr,25:P(.12,-.05),27:P(.33,.08),29:P(.31,.1),31:P(.37,.02)};o[13]=ik(sh,wr,.147,1);return out(o,1150,.05,-.15)}}}})();
+
+/* ---------- camera session ---------- */
+let lmk=null,stream=null,run=0,wake=null,cur=null,restI=0,ac=null;
+async function model(){if(lmk)return lmk;const V=await import(MP+'/vision_bundle.mjs');const fs=await V.FilesetResolver.forVisionTasks(MP+'/wasm');
+ const mk=(m,d)=>V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL(m),delegate:d},runningMode:'VIDEO',numPoses:1});
+ /* 'full' is more precise, 'lite' is for slow phones (remembered in S.lite) */
+ let err;for(const[m,d]of S.lite?[['lite','GPU'],['lite','CPU']]:[['full','GPU'],['lite','GPU'],['lite','CPU']])try{return lmk=await mk(m,d)}catch(e){err=e}throw err}
+const LINES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[29,31],[27,31],[28,30],[30,32],[28,32]];
+function beep(a,b){if(S.mute||!ac)return;try{[a,b].forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.11;o.frequency.value=q;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.1);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.1)})}catch{}}
+function cue(big,small,c){const e=$('cue');e.className=c||'';e.textContent=big;if(small){const s=document.createElement('small');s.textContent=(c=='r'?'🚩 ':'')+small;e.prepend(s)}}
+const say=(k,E)=>flt(k,E).f[S.lang],nam=(k,E)=>flt(k,E).n[S.lang];
+const dots=(el,a)=>el.replaceChildren(...a.map((q,i)=>{const e=document.createElement('i');e.className=q.lvl;e.textContent=i+1;return e}));
+const avg=a=>Math.round(a.reduce((s,q)=>s+q.q,0)/a.length);
+const sndL=()=>$('snd').textContent=t(S.mute?'soff':'son');
+$('snd').onclick=()=>{S.mute=!S.mute;save();sndL();if(S.mute)window.speechSynthesis?.cancel()};
+function count(n,goal){const e=$('cnt');e.textContent=n;if(goal){const s=document.createElement('small');s.textContent='/'+goal;e.append(s)}}
+function openCam(goal){sndL();$('cam').className='';$('cam').hidden=false;count(0,goal);$('pts').textContent='';$('stk').hidden=true;$('dots').replaceChildren();$('fill').style.height=0;cue(t('load'))}
+function stop(){run++;stream?.getTracks().forEach(x=>x.stop());stream=null;$('v').srcObject=null;wake?.release?.().catch(()=>{});wake=null;$('cam').hidden=true;$('start').disabled=false}
+const begin=()=>{clearInterval(restI);$('res').hidden=true;$('err').textContent='';try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}return ++run};
+const goalN=()=>Math.min(30,Math.max(1,+$('reps').value||8));
+$('start').onclick=async()=>{const id=begin(),ex=effx(),face=$('face').value,goal=goalN();
+ if(!EX[ex].l)return guide(ex,id,goal);
+ $('start').disabled=true;$('err').textContent=t('load');speak(t('pos'),1);
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:face,width:{ideal:1280},height:{ideal:720}}});if(id!=run){s.getTracks().forEach(x=>x.stop());return}stream=s}catch{if(id==run){$('err').textContent=t('eCam');$('start').disabled=false}return}
+ const v=$('v'),cv=$('cv');v.srcObject=stream;v.className=cv.className=face=='user'?'mir':'';openCam(goal);
+ try{await v.play();await model()}catch(e){console.error(e);if(id==run){stop();$('err').textContent=t('eNet')}return}
+ if(id!=run)return;$('err').textContent='';try{wake=await navigator.wakeLock?.request('screen')}catch{}if(id!=run)return;
+ let last=-1,k=0,sum=0;
+ session(ex,id,goal,()=>{if(v.currentTime==last||!v.videoWidth)return;last=v.currentTime;const now=performance.now(),lm=lmk.detectForVideo(v,now).landmarks?.[0];
+  /* too slow for live feedback: use the light model from the next set on */
+  if(++k>5&&k<=35){sum+=performance.now()-now;if(k==35&&sum/30>90&&!S.lite){S.lite=true;save();const old=lmk;lmk=null;model().then(()=>old.close?.()).catch(()=>{lmk=old})}}
+  return{lm,w:v.videoWidth,h:v.videoHeight}},face=='user')};
+$('demo').onclick=()=>{const id=begin(),ex=effx(),D=DEMO[ex];$('cv').className='';openCam(D.plan.length);const t0=performance.now();
+ session(ex,id,D.plan.length,()=>{const s=(performance.now()-t0)/1000-4.2,i=Math.floor(s/3.1),u=s<0||i>=D.plan.length?0:(1-Math.cos(Math.min(1,(s%3.1)/2.7)*2*Math.PI))/2;return{lm:D.pose(u,D.plan[i]||''),w:720,h:1280}},false,true)};
+
+function session(ex,id,goal,frame,mir,demo){const E=EX[ex],A=analyzer(ex),cv=$('cv'),g=cv.getContext('2d'),v=$('v'),born=performance.now();
+ let okT=0,told=9,seeSaid='',live=false,isLost=false,lostSaid=-1e9,streak=0,same={},heavy=false,holdUntil=0,flash=0,saidAt={},snaps={},wasOn=false;
+ (function loop(){if(id!=run)return;requestAnimationFrame(loop);
+  let fr;try{if(!lmk&&!demo)return;fr=frame()}catch(e){console.error(e);return}if(!fr)return;const{lm,w,h}=fr,now=performance.now();if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+  if(!live){paint(g,lm,w,h,[]);const s=A.see(lm,w,h),old=now-born;
+   if(s&&old<15000){okT=0;told=9;cue(t(s),t('pos'));if(s!=seeSaid&&old>2500){seeSaid=s;speak(t(s),1)}return}
+   okT=okT||now;const c=3-Math.floor((now-okT)/1000);if(c>0){cue(String(c),t(s||'hold'));if(c<told){told=c;speak(String(c),1)}return}
+   live=true;cur={ex,r:0,c:0,reps:[],snaps,demo};cue(t('go'),demo&&t('demoL'));speak(t('go'),1)}
+  const o=A.push(lm,w,h,now),on=o.on||[];
+  paint(g,lm,w,h,on.flatMap(A.joints),now<flash);
+  if(o.p!=null){$('fill').style.height=Math.min(100,o.p*87)+'%';$('fill').className=o.p>=1?'ok':''}
+  if(o.lost){if(!isLost){isLost=true;cue(t('frame'))}if(now-lostSaid>8000){lostSaid=now;speak(t('frame'),1)}}
+  else if(o.ready&&isLost){isLost=false;cue(t('ready'))}
+  /* red flag while you move */
+  const red=on.find(k=>F[k].s=='r')||on[0];
+  if(red){const z=F[red];cue(say(red,E),nam(red,E),z.s);$('cam').classList.toggle('red',z.s=='r');holdUntil=now+1600;wasOn=true}
+  else if(wasOn&&now>holdUntil-1100){wasOn=false;$('cam').classList.remove('red')}
+  for(const k of o.fresh||[]){const z=F[k];snaps[k]??=snap(v,cv,w,h,mir,demo);if(z.s=='r'){beep(330,220);navigator.vibrate?.([120,60,120])}
+   if(now-(saidAt[k]??-1e9)>4000&&now>hush){speak((saidAt[k]==null?nam(k,E)+'. ':'')+say(k,E),1,2200);saidAt[k]=now}}
+  if(o.half&&now>holdUntil){cue(t('halfF'),t('half'),'a');holdUntil=now+1200}
+  if(!o.rep)return;
+  cur.r++;count(cur.r,goal);cur.reps.push({q:o.q,lvl:o.lvl,bad:o.bad});dots($('dots'),cur.reps);
+  const P=$('pts');P.textContent=avg(cur.reps);const sm=document.createElement('small');sm.textContent=t('ptsL');P.append(sm);
+  let s='';const k=o.bad[0]; // the voice speaks only when something is wrong, clean reps just get a soft tone
+  if(k){streak=0;cue(say(k,E),nam(k,E),flt(k,E).s);if(!(now-saidAt[k]<4000)){s=say(k,E);saidAt[k]=now}
+   if(flt(k,E).s=='a')beep(420,360)}
+  else{cur.c++;streak++;flash=now+500;cue(t('good'),'','g');beep(660,990);}
+  $('stk').hidden=streak<2;$('stk').textContent=t('stk',{n:streak});holdUntil=now+1200;
+  for(const q in same)if(!o.bad.includes(q))same[q]=0;for(const q of o.bad)if(flt(q,E).s=='r')same[q]=(same[q]||0)+1;
+  if(!heavy&&Object.values(same).some(n=>n>=3)){heavy=true;cue(t('heavyF'),t('heavy'),'r');holdUntil=now+4000;speak(t('heavy')+'. '+t('heavyF'),1,3500)}
+  else if(o.slow&&!cur.slow){cur.slow=true;cue(t('slowF'),t('slow'),'a');speak((s&&s+'. ')+t('slow'),1,1500)}
+  else{if(goal-cur.r==2)s+=(s&&'. ')+t('two');if(s)speak(s,1)}
+  if(cur.r>=goal)finish()})()}
+
+function paint(g,lm,w,h,bad,clean){g.clearRect(0,0,w,h);if(!lm)return;const B=new Set(bad),see=i=>(lm[i].visibility??1)>.5&&lm[i].x>=0,lw=Math.max(5,Math.min(w,h)/110);g.lineCap='round';
+ const line=(a,b)=>{g.beginPath();g.moveTo(lm[a].x*w,lm[a].y*h);g.lineTo(lm[b].x*w,lm[b].y*h);g.stroke()};
+ for(const r of[0,1])for(const[a,b]of LINES){const x=B.has(a)&&B.has(b);if(+x!=r||!see(a)||!see(b))continue;g.strokeStyle='#0008';g.lineWidth=lw*(x?2.6:1.7);line(a,b);g.strokeStyle=x?'#ff2d43':clean?'#25c97e':'#fff';g.lineWidth=lw*(x?1.8:1);line(a,b)}
+ for(const i of B)if(see(i)){g.beginPath();g.arc(lm[i].x*w,lm[i].y*h,lw*2.2,0,7);g.fillStyle='#ff2d43';g.fill();g.strokeStyle='#fff';g.lineWidth=lw*.6;g.stroke()}
+ if(see(0)&&lm.length){g.beginPath();g.arc(lm[0].x*w,lm[0].y*h,lw*2.4,0,7);g.strokeStyle=clean?'#25c97e':'#fffc';g.lineWidth=lw*.8;g.stroke()}}
+/* still picture of the mistake, kept in memory only */
+function snap(v,cv,w,h,mir,demo){try{const c=document.createElement('canvas'),k=420/Math.max(w,h);c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.fillStyle='#15191e';g.fillRect(0,0,c.width,c.height);if(mir){g.translate(c.width,0);g.scale(-1,1)}if(!demo)g.drawImage(v,0,0,c.width,c.height);g.drawImage(cv,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}catch{return null}}
+
+async function guide(ex,id,goal){const E=EX[ex],W=ms=>new Promise(r=>setTimeout(r,ms));$('v').srcObject=null;$('cv').getContext('2d').clearRect(0,0,$('cv').width,$('cv').height);
+ openCam();$('cam').className='voice';const face=$('face').value;
+ if(face!='off')navigator.mediaDevices?.getUserMedia({audio:false,video:{facingMode:face,width:{ideal:1280},height:{ideal:720}}}).then(s=>{if(id!=run){s.getTracks().forEach(x=>x.stop());return}stream=s;const v=$('v');v.className=face=='user'?'mir':'';v.srcObject=s;v.play().catch(()=>{})}).catch(()=>{}); // no camera? the voice still leads the set
+$('cnt').textContent='';cur={ex,r:0,c:0,g:E.seg?'t':'r'};navigator.wakeLock?.request('screen').then(w=>{if(id==run)wake=w;else w.release()}).catch(()=>{});
+ speak(t('pos')+'. '+(E.tip?t(E.tip):''),1);for(let i=5;i;i--){cue(t('pos')+' · '+i);await W(1000);if(id!=run)return}
+ if(E.seg){for(const[k,sec]of E.seg){speak(t(k),1);cue(t(k));const e=Date.now()+sec*1e3;let said=9;for(;;){const s=Math.ceil((e-Date.now())/1e3);if(s<=0)break;$('cnt').textContent=s;if(s<=3&&s<said){said=s;speak(String(s),1)}await W(150);if(id!=run)return}}cur.r=1;speak(t('allD'),1)}
+ else{cue(E.tip?t(E.tip):t('go'));speak(t('go'),1);while(cur.r<goal){await W(E.pace*1e3);if(id!=run)return;cur.r++;count(cur.r,goal);speak(cur.r+(goal-cur.r==2?'. '+t('two'):''),1)}}
+ finish()}
+
+function finish(pain){const c=cur;cur=null;stop();hush=0;$('err').textContent='';const R=$('res');if(pain||c?.r)R.hidden=false;R.replaceChildren();
+ const el=(tag,txt,cls,to=R)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;to.append(e);return e},P=s=>{const e=el('p',s);e.style.marginTop='12px';return e};
+ const E=c&&EX[c.ex],sum=c&&(c.g?t(c.g=='t'?'resT':'resG',{r:c.r}):t('res',{r:c.r,c:c.c})),q=c?.reps?.length?avg(c.reps):null;
+ if(c?.r){P((c.demo?t('demoL')+' · ':'')+E.n[S.lang]+': '+sum).style.fontWeight=700;
+  const old=S.sets.filter(s=>s.ex==c.ex&&s.q);
+  if(!c.demo){S.sets.push({d:Date.now(),ex:c.ex,r:c.r,c:c.c,g:c.g,q:q??undefined});S.sets=S.sets.slice(-300);save();draw()}
+  if(q!=null){const b=el('div',null,'sc');el('b',q,'',b);el('span',t('scoreL'),'',b);dots(el('div',null,'dots'),c.reps);
+   if(!c.demo&&old.length){const d=q-old.at(-1).q;if(c.r>=5&&q>Math.max(...old.map(s=>s.q)))P(t('rec'));else if(d)P(t(d>0?'up':'down',{n:Math.abs(d)}))}}}
+ if(pain){part=null;P(t('painR'));speak(t('painR'),1);return}if(!c?.r)return;
+ const by={};(c.reps||[]).forEach((r,i)=>r.bad.forEach(k=>(by[k]??=[]).push(i+1)));
+ const top=Object.entries(by).sort((a,b)=>(flt(b[0],E).s=='r')-(flt(a[0],E).s=='r')||b[1].length-a[1].length);
+ for(const[k,l]of top){const d=el('div',null,'flt'),z=flt(k,E);if(c.snaps[k]){const m=el('img',null,'',d);m.src=c.snaps[k];m.alt=nam(k,E)}const x=el('div',null,c.snaps[k]?'':'noi',d);el('b',(z.s=='r'?'🚩 ':'')+nam(k,E),z.s,x);el('p',say(k,E)+'.','',x);el('p',t('inR',{l:l.join(', ')}),'mute',x)}
+ if(c.reps&&!top.length)P(t('allC'));
+ speak(sum+(top[0]?' '+t('tip')+say(top[0][0],E):''),1);
+ const it=sel();if(!c.demo){const L=el('div',null,'');L.id='lg';L.hidden=true;let first=false;
+  if(it.uni&&!c.g||it.uni&&c.g=='r'){if(!part){part={r:c.r,q};first=true;L.hidden=false;el('p',t('side1'),'',L);speak(sum+' '+t('side1'),1)}}
+  if(!first){const r=part?Math.min(part.r,c.r):c.r,z=part&&q!=null&&part.q!=null?Math.round((part.q+q)/2):q;part=null;if(it.key)up({type:'set',sid:it.sid,key:it.key,r,q:z,g:c.g})}
+  if(q!=null){const a=el('a',t('sendS'),'btn');a.target='_blank';a.rel='noopener';a.href=wa(t('mSet',{x:E.n[S.lang],r:c.r,q})+(top.length?' '+t('mFlt')+top.map(([k,l])=>nam(k,E)+' ('+t('inR',{l:l.join(', ')})+')').join('; ')+'.':''))}
+  const n=el('button',t(first?'other':'again'),'go');n.id='nx';n.onclick=()=>$('start').click();R.insertBefore(n,L.nextSibling);
+  const rs=first?0:it.key?it.rest:REST;if(!rs){R.scrollIntoView({block:'start'});return}
+  const p=P(''),e=Date.now()+rs*1e3,tick=()=>{const s=Math.max(0,Math.ceil((e-Date.now())/1e3));p.textContent=s?t('rest',{s}):t('restE');if(!s){clearInterval(restI);speak(t('restE'),1);navigator.vibrate?.(300)}};tick();restI=setInterval(tick,500)}
+ R.scrollIntoView({block:'start'})}
+$('end').onclick=()=>finish();$('pain').onclick=()=>finish(true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(stream||cur?.demo)finish()}else draw()});
+
+/* ---------- link to the main page ---------- */
+function go(at,reps){LIST.forEach((l,i)=>l.items.forEach((x,j)=>{if(at&&x.sid==at.sid&&x.key==at.key&&(!at.ex||x.ex==at.ex))$('ex').value=i+'-'+j}));part=null;pick(reps)}
+addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const m=e.data||{};
+ if(m.type=='init'){linked=true;LIST=m.list;focus=m.focus;seti=m.set;S.lang=m.lang;document.body.classList.toggle('focus',focus);save();draw();go(m.at,1);scrollTo(0,0)}
+ if(m.type=='at'){seti=m.set;pick()}
+ if(m.type=='logged'){const L=$('lg'),n=$('nx');if(!L)return;L.hidden=false;L.replaceChildren();const it=sel(),el=(g,x,to=L)=>{const e=document.createElement(g);if(x!=null)e.textContent=x;to.append(e);return e};
+  if(m.skip){el('p',t('logS'));return}
+  el('p',m.w==null&&m.n>1&&m.i==m.n-1&&EX[it.ex].seg?t('logT'):t('logd',{i:m.i+1,n:m.n}));seti={i:m.i+1,n:m.n};pick();
+  if(m.w!=null){const l=el('label',t(m.per?'wKgP':'wKg'));l.htmlFor='kg';const i=el('input');i.id='kg';i.inputMode='decimal';i.value=m.w;i.oninput=()=>up({type:'kg',sid:it.sid,key:it.key,i:m.i,w:i.value})}
+  if(m.full){n.textContent=t('extra');n.className='';const b=document.createElement('button');b.className='go';b.id='nextx';
+   if(m.next&&m.next.ex){b.textContent=t('nextX',{x:m.next.name});b.onclick=()=>{$('res').hidden=true;clearInterval(restI);seti=null;go(m.next,1);up({type:'at',sid:m.next.sid,key:m.next.key});scrollTo(0,0)}}
+   else{b.textContent=m.next?t('nextX',{x:m.next.name}):t('allX');b.onclick=()=>parent.postMessage('closeCoach','*')}
+   n.before(b)}}});
+save();draw();pick(1);if(parent!==window)parent.postMessage({type:'ready'},'*');
+</script></body></html>
