@@ -436,7 +436,7 @@ return {F, render};
 })();
 
 
-const VERSION="2026-12-29", LS="andi-v2", LS_OLD="andi-4sessions-v1", LS_COACH="coach.v1", LS_PLAN="andi-plan-ok", WA="201005707565";
+const VERSION="2026-12-30", LS="andi-v2", LS_OLD="andi-4sessions-v1", LS_COACH="coach.v1", LS_PLAN="andi-plan-ok", WA="201005707565";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store={get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }};
@@ -648,7 +648,7 @@ function bind(){
   $$("[data-add]").forEach(b=>b.onclick=()=>keep(()=>{ const {s,x}=find(b.dataset.add); setRow(s.id,x.key,rowsOf(s,x),{}); }));
   $$("[data-coach]").forEach(b=>b.onclick=()=>{ const {s,x}=find(b.dataset.coach); openCoach({sid:s.id,key:x.key,ex:b.dataset.c}); });
   $$("[data-note]").forEach(e=>e.oninput=()=>{ cur(e.dataset.note).note=e.value.slice(0,600); save(); });
-  $$("[data-done]").forEach(b=>b.onclick=()=>{ finishSession(b.dataset.done); render(); document.getElementById("s"+b.dataset.done).scrollIntoView({block:"start"}); });
+  $$("[data-done]").forEach(b=>b.onclick=()=>{ const some=hasLog(S.cur[b.dataset.done]?.log); finishSession(b.dataset.done); if(some&&!store.get(LS_COACH)?.mute&&store.get(LS_COACH)?.vo!=="0") new Audio("voice/done.mp3").play().catch(()=>{}); render(); document.getElementById("s"+b.dataset.done).scrollIntoView({block:"start"}); });
   $$("[data-undo]").forEach(b=>b.onclick=()=>keep(()=>{ const e=entry(b.dataset.undo); S.hist.splice(S.hist.indexOf(e),1); S.cur[e.sid]={log:e.log,note:e.note,...(hasLog(e.log)&&e.d?{d:e.d}:{})}; save(); }));
   $$("[data-again]").forEach(b=>b.onclick=()=>keep(()=>{ cur(b.dataset.again); save(); }));
   $$("[data-send]").forEach(b=>b.onclick=()=>open("https://wa.me/"+WA+"?text="+encodeURIComponent(report(b.dataset.send)),"_blank","noopener"));

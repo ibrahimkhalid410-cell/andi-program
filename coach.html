@@ -44,7 +44,7 @@ ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var
 <div id="exB"><label for="ex" data-t="exL"></label><select id="ex"></select></div><p id="lvl" style="margin:10px 0 4px;font-weight:600"></p><div class="watch" id="watch"></div><div id="vwB"><label for="vw" data-t="vwL"></label><select id="vw"><option value="0" data-t="vw0"></option><option value="1" data-t="vw1"></option></select></div><p class="mute" id="setup"></p>
 <div class="row"><div id="repB"><label for="reps" data-t="repL"></label><input id="reps" type="number" inputmode="numeric" min="1" max="30" value="8"></div>
 <div id="faceB"><label for="face" data-t="faceL"></label><select id="face"></select></div></div>
-<button class="go" id="start"></button><button id="demo" data-t="demo"></button><p class="mute" id="err" role="alert" style="margin-top:10px"></p>
+<button class="go" id="start"></button><button id="ibr" data-t="ibrB"></button><button id="demo" data-t="demo"></button><label for="vo" data-t="voL"></label><select id="vo"><option value="1" data-t="vo1"></option><option value="0" data-t="vo0"></option></select><p class="mute" id="err" role="alert" style="margin-top:10px"></p>
 <div id="res" hidden></div><p class="mute" id="priv" data-t="priv"></p></section>
 <section class="day"><h2 data-t="planT"></h2><p data-t="planP"></p><div class="days" id="days"></div>
 <label for="time" data-t="timeL"></label><input id="time" type="time"><button id="ics" data-t="ics"></button></section>
@@ -105,6 +105,7 @@ aGo:['Ich gehe jetzt','I’m going now'],aNo:['Ich habe keine Lust','I don’t f
 mGo:['Hi Ibrahim, ich trainiere heute.','Hi Ibrahim, I’m training today.'],mDone:['Hi Ibrahim, Training erledigt.','Hi Ibrahim, training done.'],mSick:['Hi Ibrahim, ich kann heute nicht, ich bin krank oder habe Schmerzen. Wann holen wir es nach?','Hi Ibrahim, I can’t train today, I’m ill or in pain. When can we catch up?'],
 camT:['Coach beim Training','Coach during training'],vwL:['Blickwinkel','Camera angle'],vw0:['Seite: Tiefe, Oberkörper','Side: depth, torso'],vw1:['Vorne: Knie, Balance','Front: knees, balance'],fO:['Ohne Kamera','No camera'],aCam:['Kamera-Coach öffnen','Open the camera coach'],
 v4:['Handy hüfthoch gerade vor dir abstellen, 2 bis 3 Meter Abstand. Kopf bis Füsse müssen im Bild sein. Im Rack darf nichts die Knie verdecken.','Prop the phone at hip height straight in front of you, 2 to 3 metres away. Head to feet must be in frame. Nothing in the rack should hide your knees.'],
+ibrX:['Ibrahim erklärt die Übung','Ibrahim explains the exercise'],ibrS:['Zum Überspringen tippen','Tap to skip'],ibrB:['Ibrahims Erklärung anhören','Hear Ibrahim explain it'],voL:['Stimme','Voice'],vo1:['Ibrahim','Ibrahim'],vo0:['Computerstimme','Computer voice'],
 setN:['Satz {i} von {n}','Set {i} of {n}'],setX:['Extra-Satz','Extra set'],side1:['Seite 1 fertig. Jetzt die andere Seite.','Side 1 done. Now the other side.'],other:['Andere Seite starten','Start the other side'],logd:['Im Plan eingetragen: Satz {i} von {n}','Added to your plan: set {i} of {n}'],logT:['Im Plan abgehakt.','Ticked off in your plan.'],logS:['Diese Session ist schon abgeschlossen. Der Satz zählt als freies Training.','This session is already finished. The set counts as free training.'],
 wKg:['Gewicht in kg','Weight in kg'],wKgP:['Gewicht in kg pro Hand','Weight in kg per hand'],nextX:['Weiter: {x}','Next: {x}'],allX:['Alle Übungen geschafft. Zum Abschliessen','All exercises done. Finish the session'],extra:['Noch ein Satz','One more set'],
 camP:['Alle Übungen aus deinem Programm. Wähle eine, der Coach begleitet dich durch den Satz.','Every exercise in your program. Pick one and the coach takes you through the set.'],
@@ -141,7 +142,17 @@ const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 S.since??=key(new Date());
 let hush=0; // while a correction is being spoken, counting stays quiet
-function speak(s,cut,ms=0){if(S.mute||!('speechSynthesis'in window))return;const n=performance.now();if(!ms&&cut&&n<hush)return;hush=ms?n+ms:0;if(cut)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=S.lang?'en-US':'de-DE';speechSynthesis.speak(u)}
+function speak(s,cut,ms=0){if(S.mute||!('speechSynthesis'in window))return;const n=performance.now();if(!ms&&cut&&n<hush)return;hush=ms?n+ms:0;if(cut){speechSynthesis.cancel();va.pause()}const u=new SpeechSynthesisUtterance(s);u.lang=S.lang?'en-US':'de-DE';speechSynthesis.speak(u)}
+/* Ibrahim's own voice: voice/<name>.mp3 with its length in seconds. A line that has no recording is spoken by the phone. */
+const CLIPS={'start':4.46,'two':2.7,'last':2.57,'slow':4.85,'set':3.72,'done':5.35,'fix-chest':0.81,'fix-hips':2.14,'fix-heels':4.28,'fix-knee':2.52,'fix-bar':1.89,'fix-even':2.34,'fix-tilt':1.47,'fix-stack':3.39,'fix-pad':1.42,'fix-butt':2.08,'fix-sway':3.07,'fix-swingy':1.16,'fix-cave':1.7,'fix-shift':2.66,'fix-fast':2.04,'range':6.66,'in-chest':6.22,'in-pulldown':5.55,'in-press':7.58,'in-row':6.67,'in-fly':7.08,'in-squat':6.36,'in-rdl':5.84,'in-split':8.78,'in-pallof':12.27,'in-curl':6.77,'in-calf':5.66,'in-bike':6.12,'in-throw':5.27,'in-jump':5.82,'in-trap':8.88,'in-incline':6.98,'in-pullup':10.26,'in-chop':4.84,'in-farmer':5.53,'in-top':7.76,'in-slrdl':5.04,'in-emom':8.87};
+const va=new Audio(),urls={};
+const hasClip=n=>S.vo!=='0'&&!S.mute&&n in CLIPS;
+const load=n=>{if(n in CLIPS&&!urls[n]){urls[n]='voice/'+n+'.mp3';fetch(urls[n]).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(q=>{urls[n]=URL.createObjectURL(q)}).catch(()=>{delete urls[n]})}};
+/* plays the recording, or speaks the text if there is none or it cannot play */
+function voice(n,txt,ms=0){if(!hasClip(n)){if(txt)speak(txt,1,ms);return 0}const now=performance.now();if(!ms&&now<hush)return 0;const len=CLIPS[n]*1000;if(ms)hush=now+(n.startsWith('in-')?len:Math.min(len,3000)); /* only corrections and explanations hold the floor, a cheer can be cut off */window.speechSynthesis?.cancel();va.src=urls[n]||'voice/'+n+'.mp3';va.play().catch(e=>{if(e?.name=='AbortError')return;hush=0;if(txt)speak(txt,1,ms)});return len}
+/* phones only allow sound after a tap: this runs inside the tap on Start */
+const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}if(!unlock.ok){unlock.ok=1;va.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';va.play().catch(()=>{unlock.ok=0})}};
+const introOf=()=>{const x=sel();return String(x.key||'').startsWith('top-set')?'in-top':'in-'+x.ex};
 const wa=m=>'https://wa.me/'+COACH_WHATSAPP+'?text='+encodeURIComponent(m);
 function nextDay(){for(let i=1;i<8;i++){const d=add(new Date(),i);if(S.days.includes(d.getDay()))return d.toLocaleDateString(loc(),{weekday:'long'})+', '+S.time}return '–'}
 function missed(){for(let i=1;i<8;i++){const d=add(new Date(),-i),k=key(d);if(k<S.since)return false;if(S.log[k])return false;if(S.days.includes(d.getDay()))return true}return false}
@@ -150,7 +161,7 @@ function draw(){
  document.documentElement.lang=S.lang?'en':'de';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=S.lang?'Deutsch':'English';
  const now=new Date(),st=S.log[key(now)],plan=S.days.includes(now.getDay()),A=$('acts');A.replaceChildren();
  const b=(k,f,c)=>{const e=document.createElement('button');e.textContent=t(k);e.className=c||'';e.onclick=f;A.append(e)},l=(k,h)=>{const e=document.createElement('a');e.className='btn';e.textContent=t(k);e.href=h;if(h[0]=='h'){e.target='_blank';e.rel='noopener'}A.append(e)};
- const go=()=>{set('go');speak(t('hGo')+' '+t('sGo'),1)},no=()=>{set('short');speak(t('hShort')+' '+t('sShort'),1)};
+ const go=()=>{set('go');unlock.ok=1;voice('start',t('hGo')+' '+t('sGo'))},no=()=>{set('short');speak(t('hShort')+' '+t('sShort'),1)};
  const H=(h,s,o)=>{$('head').textContent=t(h);$('sub').textContent=t(s,o)};
  if(st=='done'){H('hDone','sDone',{n:nextDay()});l('aMsg',wa(t('mDone')));b('aUndo',()=>set())}
  else if(st=='go'||st=='short'){b('aCam',()=>$('camH').scrollIntoView({behavior:'smooth'}),'go');H(st=='go'?'hGo':'hShort',st=='go'?'sGo':'sShort');b('aDone',()=>{set('done');speak(t('hDone'),1)});b('aProg',()=>parent.postMessage('closeCoach','*'));l('aMsg',wa(t('mGo')));b('aSick',()=>set('sick'))}
@@ -169,12 +180,14 @@ const effx=()=>{const x=sel().ex;return x=='squat'&&S.vw?'squatf':x};
 const up=m=>{if(linked)parent.postMessage(m,'*')};
 function pick(reps){const it=sel(),id=effx(),E=EX[id];if(reps)$('reps').value=it.reps||8;
  $('camH').textContent=focus?EX[it.ex].n[S.lang]:t('camT');$('seti').textContent=focus&&seti?(seti.i<seti.n?t('setN',{i:seti.i+1,n:seti.n}):t('setX')):'';
+ $('vo').value=S.vo==='0'?'0':'1';$('ibr').hidden=!hasClip(introOf());[introOf(),'two','last','slow','set',...(E.chk||[]).map(k=>clipOf(k))].forEach(load);
  $('vwB').hidden=it.ex!='squat';$('vw').value=S.vw?'1':'0';const fv=S.face||'user';$('face').replaceChildren(...['user','environment',...(E.l?[]:['off'])].map(v=>new Option(t(v=='user'?'fF':v=='off'?'fO':'fB'),v)));$('face').value=E.l&&fv=='off'?'user':fv;$('lvl').textContent=t('l'+E.l);$('demo').hidden=!DEMO[id];$('watch').hidden=!E.l;$('watch').replaceChildren(...(E.l?[...E.chk.map(k=>F[k].w[S.lang]),t('wRange'),...(E.ecc?[t('wTempo')]:[])]:[]).map(x=>{const e=document.createElement('span');e.textContent=x;return e}));$('setup').textContent=E.l?t('v'+E.view):E.tip?t(E.tip)+'.':'';$('repB').hidden=!!E.seg;$('priv').hidden=!E.l;$('start').textContent=t(E.l?'startC':'startV')}
 function dl(name,type,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
 $('ics').onclick=()=>{const c=['SU','MO','TU','WE','TH','FR','SA'],[h,m]=S.time.split(':').map(Number);let d=new Date();d.setHours(h,m,0,0);while(!S.days.includes(d.getDay())||d<new Date())d=add(d,1);
  const f=x=>key(x).replace(/-/g,'')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00',al=n=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t('icsD'),'TRIGGER:-PT'+n+'M','END:VALARM'];
  dl('training.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coach//DE','BEGIN:VEVENT','UID:'+Date.now()+'@coach','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(d),'DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+S.days.map(x=>c[x]).join(','),'SUMMARY:'+t('icsT'),'DESCRIPTION:'+t('icsD'),...al(60),...al(10),'END:VEVENT','END:VCALENDAR',''].join('\r\n'))};
 $('lang').onclick=()=>{S.lang^=1;save();draw();up({type:'lang',lang:S.lang})};$('time').onchange=e=>{if(e.target.value){S.time=e.target.value;save();draw()}};$('ex').onchange=()=>{part=null;seti=null;pick(1);const x=sel();if(x.key)up({type:'at',sid:x.sid,key:x.key})};
+$('vo').onchange=e=>{S.vo=e.target.value;save();va.pause();pick()};$('ibr').onclick=()=>{if(!va.paused&&!va.ended){va.pause();hush=0;return}hush=0;unlock.ok=1;introDone=introOf();voice(introOf(),'',1)};
 $('vw').onchange=e=>{S.vw=+e.target.value;save();pick()};$('face').onchange=e=>{S.face=e.target.value;save()};
 
 /* ---------- faults ----------
@@ -297,6 +310,7 @@ async function model(){if(lmk)return lmk;const V=await import(MP+'/vision_bundle
 const LINES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[29,31],[27,31],[28,30],[30,32],[28,32]];
 function beep(a,b){if(S.mute||!ac)return;try{[a,b].forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.11;o.frequency.value=q;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.1);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.1)})}catch{}}
 function cue(big,small,c){const e=$('cue');e.className=c||'';e.textContent=big;if(small){const s=document.createElement('small');s.textContent=(c=='r'?'🚩 ':'')+small;e.prepend(s)}}
+const clipOf=k=>F[k]?'fix-'+(k=='tall'?'chest':k):'range';
 const say=(k,E)=>flt(k,E).f[S.lang],nam=(k,E)=>flt(k,E).n[S.lang];
 const dots=(el,a)=>el.replaceChildren(...a.map((q,i)=>{const e=document.createElement('i');e.className=q.lvl;e.textContent=i+1;return e}));
 const avg=a=>Math.round(a.reduce((s,q)=>s+q.q,0)/a.length);
@@ -305,11 +319,14 @@ $('snd').onclick=()=>{S.mute=!S.mute;save();sndL();if(S.mute)window.speechSynthe
 function count(n,goal){const e=$('cnt');e.textContent=n;if(goal){const s=document.createElement('small');s.textContent='/'+goal;e.append(s)}}
 function openCam(goal){sndL();$('cam').className='';$('cam').hidden=false;count(0,goal);$('pts').textContent='';$('stk').hidden=true;$('dots').replaceChildren();$('fill').style.height=0;cue(t('load'))}
 function stop(){run++;stream?.getTracks().forEach(x=>x.stop());stream=null;$('v').srcObject=null;wake?.release?.().catch(()=>{});wake=null;$('cam').hidden=true;$('start').disabled=false}
-const begin=()=>{clearInterval(restI);$('res').hidden=true;$('err').textContent='';try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}return ++run};
+const begin=()=>{clearInterval(restI);$('res').hidden=true;$('err').textContent='';try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}hush=0;unlock();return ++run};
+/* first set of an exercise: Ibrahim explains it, the countdown waits. A tap on the text skips it. */
+let introEnd=0;const intro=()=>{introEnd=0;const n=introOf();if(introDone!==n&&hasClip(n)){introDone=n;introEnd=performance.now()+voice(n,'',1)+300;return true}return false};let introDone='';
+$('cue').onclick=()=>{if(introEnd>performance.now()){introEnd=0;va.pause();hush=0}};
 const goalN=()=>Math.min(30,Math.max(1,+$('reps').value||8));
 $('start').onclick=async()=>{const id=begin(),ex=effx(),face=$('face').value,goal=goalN();
  if(!EX[ex].l)return guide(ex,id,goal);
- $('start').disabled=true;$('err').textContent=t('load');speak(t('pos'),1);
+ $('start').disabled=true;$('err').textContent=t('load');if(!intro())speak(t('pos'),1);
  try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:face,width:{ideal:1280},height:{ideal:720}}});if(id!=run){s.getTracks().forEach(x=>x.stop());return}stream=s}catch{if(id==run){$('err').textContent=t('eCam');$('start').disabled=false}return}
  const v=$('v'),cv=$('cv');v.srcObject=stream;v.className=cv.className=face=='user'?'mir':'';openCam(goal);
  try{await v.play();await model()}catch(e){console.error(e);if(id==run){stop();$('err').textContent=t('eNet')}return}
@@ -322,11 +339,11 @@ $('start').onclick=async()=>{const id=begin(),ex=effx(),face=$('face').value,goa
 $('demo').onclick=()=>{const id=begin(),ex=effx(),D=DEMO[ex];$('cv').className='';openCam(D.plan.length);const t0=performance.now();
  session(ex,id,D.plan.length,()=>{const s=(performance.now()-t0)/1000-4.2,i=Math.floor(s/3.1),u=s<0||i>=D.plan.length?0:(1-Math.cos(Math.min(1,(s%3.1)/2.7)*2*Math.PI))/2;return{lm:D.pose(u,D.plan[i]||''),w:720,h:1280}},false,true)};
 
-function session(ex,id,goal,frame,mir,demo){const E=EX[ex],A=analyzer(ex),cv=$('cv'),g=cv.getContext('2d'),v=$('v'),born=performance.now();
+function session(ex,id,goal,frame,mir,demo){const E=EX[ex],A=analyzer(ex),cv=$('cv'),g=cv.getContext('2d'),v=$('v');let born=performance.now();
  let okT=0,told=9,seeSaid='',live=false,isLost=false,lostSaid=-1e9,streak=0,same={},heavy=false,holdUntil=0,flash=0,saidAt={},snaps={},wasOn=false;
  (function loop(){if(id!=run)return;requestAnimationFrame(loop);
   let fr;try{if(!lmk&&!demo)return;fr=frame()}catch(e){console.error(e);return}if(!fr)return;const{lm,w,h}=fr,now=performance.now();if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
-  if(!live){paint(g,lm,w,h,[]);const s=A.see(lm,w,h),old=now-born;
+  if(!live){paint(g,lm,w,h,[]);if(!demo&&now<introEnd){born=now;cue(t('ibrX'),t('ibrS'));return}const s=A.see(lm,w,h),old=now-born;
    if(s&&old<15000){okT=0;told=9;cue(t(s),t('pos'));if(s!=seeSaid&&old>2500){seeSaid=s;speak(t(s),1)}return}
    okT=okT||now;const c=3-Math.floor((now-okT)/1000);if(c>0){cue(String(c),t(s||'hold'));if(c<told){told=c;speak(String(c),1)}return}
    live=true;cur={ex,r:0,c:0,reps:[],snaps,demo};cue(t('go'),demo&&t('demoL'));speak(t('go'),1)}
@@ -340,20 +357,20 @@ function session(ex,id,goal,frame,mir,demo){const E=EX[ex],A=analyzer(ex),cv=$('
   if(red){const z=F[red];cue(say(red,E),nam(red,E),z.s);$('cam').classList.toggle('red',z.s=='r');holdUntil=now+1600;wasOn=true}
   else if(wasOn&&now>holdUntil-1100){wasOn=false;$('cam').classList.remove('red')}
   for(const k of o.fresh||[]){const z=F[k];snaps[k]??=snap(v,cv,w,h,mir,demo);if(z.s=='r'){beep(330,220);navigator.vibrate?.([120,60,120])}
-   if(now-(saidAt[k]??-1e9)>4000&&now>hush){speak((saidAt[k]==null?nam(k,E)+'. ':'')+say(k,E),1,2200);saidAt[k]=now}}
+   if(now-(saidAt[k]??-1e9)>4000&&now>hush){voice(clipOf(k),(saidAt[k]==null?nam(k,E)+'. ':'')+say(k,E),2200);saidAt[k]=now}}
   if(o.half&&now>holdUntil){cue(t('halfF'),t('half'),'a');holdUntil=now+1200}
   if(!o.rep)return;
   cur.r++;count(cur.r,goal);cur.reps.push({q:o.q,lvl:o.lvl,bad:o.bad});dots($('dots'),cur.reps);
   const P=$('pts');P.textContent=avg(cur.reps);const sm=document.createElement('small');sm.textContent=t('ptsL');P.append(sm);
-  let s='';const k=o.bad[0]; // the voice speaks only when something is wrong, clean reps just get a soft tone
-  if(k){streak=0;cue(say(k,E),nam(k,E),flt(k,E).s);if(!(now-saidAt[k]<4000)){s=say(k,E);saidAt[k]=now}
+  let s='',fix='';const k=o.bad[0]; // the voice speaks only when something is wrong, clean reps just get a soft tone
+  if(k){streak=0;cue(say(k,E),nam(k,E),flt(k,E).s);if(!(now-saidAt[k]<4000)){s=say(k,E);fix=clipOf(k);saidAt[k]=now}
    if(flt(k,E).s=='a')beep(420,360)}
   else{cur.c++;streak++;flash=now+500;cue(t('good'),'','g');beep(660,990);}
   $('stk').hidden=streak<2;$('stk').textContent=t('stk',{n:streak});holdUntil=now+1200;
   for(const q in same)if(!o.bad.includes(q))same[q]=0;for(const q of o.bad)if(flt(q,E).s=='r')same[q]=(same[q]||0)+1;
-  if(!heavy&&Object.values(same).some(n=>n>=3)){heavy=true;cue(t('heavyF'),t('heavy'),'r');holdUntil=now+4000;speak(t('heavy')+'. '+t('heavyF'),1,3500)}
-  else if(o.slow&&!cur.slow){cur.slow=true;cue(t('slowF'),t('slow'),'a');speak((s&&s+'. ')+t('slow'),1,1500)}
-  else{if(goal-cur.r==2)s+=(s&&'. ')+t('two');if(s)speak(s,1)}
+  if(!heavy&&Object.values(same).some(n=>n>=3)){heavy=true;cue(t('heavyF'),t('heavy'),'r');holdUntil=now+4000;voice('heavy',t('heavy')+'. '+t('heavyF'),3500)}
+  else if(o.slow&&!cur.slow){cur.slow=true;cue(t('slowF'),t('slow'),'a');voice('slow',(s&&s+'. ')+t('slow'),1500)}
+  else{const left=goal-cur.r;if(fix)voice(fix,s,1500);else if(left==2)voice('two',t('two'));else if(left==1&&goal>3&&hasClip('last'))voice('last','')}
   if(cur.r>=goal)finish()})()}
 
 function paint(g,lm,w,h,bad,clean){g.clearRect(0,0,w,h);if(!lm)return;const B=new Set(bad),see=i=>(lm[i].visibility??1)>.5&&lm[i].x>=0,lw=Math.max(5,Math.min(w,h)/110);g.lineCap='round';
@@ -368,12 +385,13 @@ async function guide(ex,id,goal){const E=EX[ex],W=ms=>new Promise(r=>setTimeout(
  openCam();$('cam').className='voice';const face=$('face').value;
  if(face!='off')navigator.mediaDevices?.getUserMedia({audio:false,video:{facingMode:face,width:{ideal:1280},height:{ideal:720}}}).then(s=>{if(id!=run){s.getTracks().forEach(x=>x.stop());return}stream=s;const v=$('v');v.className=face=='user'?'mir':'';v.srcObject=s;v.play().catch(()=>{})}).catch(()=>{}); // no camera? the voice still leads the set
 $('cnt').textContent='';cur={ex,r:0,c:0,g:E.seg?'t':'r'};navigator.wakeLock?.request('screen').then(w=>{if(id==run)wake=w;else w.release()}).catch(()=>{});
- speak(t('pos')+'. '+(E.tip?t(E.tip):''),1);for(let i=5;i;i--){cue(t('pos')+' · '+i);await W(1000);if(id!=run)return}
+ if(intro())while(performance.now()<introEnd){cue(t('ibrX'),t('ibrS'));await W(150);if(id!=run)return}else speak(t('pos')+'. '+(E.tip?t(E.tip):''),1);
+ for(let i=5;i;i--){cue(t('pos')+' · '+i);await W(1000);if(id!=run)return}
  if(E.seg){for(const[k,sec]of E.seg){speak(t(k),1);cue(t(k));const e=Date.now()+sec*1e3;let said=9;for(;;){const s=Math.ceil((e-Date.now())/1e3);if(s<=0)break;$('cnt').textContent=s;if(s<=3&&s<said){said=s;speak(String(s),1)}await W(150);if(id!=run)return}}cur.r=1;speak(t('allD'),1)}
  else{cue(E.tip?t(E.tip):t('go'));speak(t('go'),1);while(cur.r<goal){await W(E.pace*1e3);if(id!=run)return;cur.r++;count(cur.r,goal);speak(cur.r+(goal-cur.r==2?'. '+t('two'):''),1)}}
  finish()}
 
-function finish(pain){const c=cur;cur=null;stop();hush=0;$('err').textContent='';const R=$('res');if(pain||c?.r)R.hidden=false;R.replaceChildren();
+function finish(pain){const c=cur;cur=null;stop();hush=0;introEnd=0;va.pause();$('err').textContent='';const R=$('res');if(pain||c?.r)R.hidden=false;R.replaceChildren();
  const el=(tag,txt,cls,to=R)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;to.append(e);return e},P=s=>{const e=el('p',s);e.style.marginTop='12px';return e};
  const E=c&&EX[c.ex],sum=c&&(c.g?t(c.g=='t'?'resT':'resG',{r:c.r}):t('res',{r:c.r,c:c.c})),q=c?.reps?.length?avg(c.reps):null;
  if(c?.r){P((c.demo?t('demoL')+' · ':'')+E.n[S.lang]+': '+sum).style.fontWeight=700;
@@ -386,7 +404,7 @@ function finish(pain){const c=cur;cur=null;stop();hush=0;$('err').textContent=''
  const top=Object.entries(by).sort((a,b)=>(flt(b[0],E).s=='r')-(flt(a[0],E).s=='r')||b[1].length-a[1].length);
  for(const[k,l]of top){const d=el('div',null,'flt'),z=flt(k,E);if(c.snaps[k]){const m=el('img',null,'',d);m.src=c.snaps[k];m.alt=nam(k,E)}const x=el('div',null,c.snaps[k]?'':'noi',d);el('b',(z.s=='r'?'🚩 ':'')+nam(k,E),z.s,x);el('p',say(k,E)+'.','',x);el('p',t('inR',{l:l.join(', ')}),'mute',x)}
  if(c.reps&&!top.length)P(t('allC'));
- speak(sum+(top[0]?' '+t('tip')+say(top[0][0],E):''),1);
+ if(!c.demo&&(q==null||q>=75)&&hasClip('set'))voice('set','');else speak(sum+(top[0]?' '+t('tip')+say(top[0][0],E):''),1);
  const it=sel();if(!c.demo){const L=el('div',null,'');L.id='lg';L.hidden=true;let first=false;
   if(it.uni&&!c.g||it.uni&&c.g=='r'){if(!part){part={r:c.r,q};first=true;L.hidden=false;el('p',t('side1'),'',L);speak(sum+' '+t('side1'),1)}}
   if(!first){const r=part?Math.min(part.r,c.r):c.r,z=part&&q!=null&&part.q!=null?Math.round((part.q+q)/2):q;part=null;if(it.key)up({type:'set',sid:it.sid,key:it.key,r,q:z,g:c.g})}
