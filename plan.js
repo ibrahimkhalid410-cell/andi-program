@@ -29,6 +29,7 @@
 window.PLAN = {
   block: "Comeback",
   message: "",          // optional note from you to Andi, shown at the top
+  firstDay: "2027-01-06", // no training days are shown before this date (holidays, travel)
   alreadyDone: [1],     // sessions he had already finished before using this page
 
   food: { kcal: "2.700", protein: "130 g", meals: "3–4" },

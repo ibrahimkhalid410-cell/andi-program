@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Coach · Team Coach Ibrahim</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#eceff2;--card:#fff;--ink:#14181d;--mute:#56606b;--line:#cfd6dd;--go:#c04d0a;--bad:#d3182c;--warn:#ffc233;--good:#25c97e;--ok:#0b7a4b;--r:12px}
+:root{--bg:#F5F3F0;--card:#fff;--ink:#141416;--mute:#5f5f67;--line:#E0DBD4;--go:#D9560C;--bad:#d3182c;--warn:#ffc233;--good:#25c97e;--ok:#0b7a4b;--r:14px}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
-main,header{max-width:560px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-header a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}
-h1{font-size:clamp(34px,10vw,48px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 10px;text-wrap:balance}h2{font-size:21px;margin:0 0 8px}p{margin:0 0 12px}
-section{background:var(--card);border-radius:var(--r);padding:18px;margin-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin:0 -16px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:#0E0E10}header .sm{background:#fff2;border-color:#0000;color:#fff}h1,h2,#cnt,#cue,#pts{font-family:"Barlow Condensed",Barlow,sans-serif}
+header a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}
+h1{font-size:clamp(42px,12vw,56px);line-height:1;letter-spacing:0;margin:18px 0 10px;text-wrap:balance}h2{font-size:26px;line-height:1.1;margin:0 0 8px}p{margin:0 0 12px}
+#opt{margin-top:14px;border-top:1px solid var(--line)}#opt summary{padding:14px 0;font-weight:600;cursor:pointer}.dt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-weight:600}.dt input{width:auto;margin:0}#safe{margin:10px 0 0}section{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px;margin-top:16px}
 button,.btn{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:50px;border-radius:var(--r);border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:12px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:8px}
 button.go{background:var(--go);border-color:var(--go);color:#fff}button.sm{width:auto;min-height:44px;margin:0;padding:8px 14px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
@@ -30,7 +31,7 @@ ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var
 #cue.r{background:var(--bad)}#cue.a{background:var(--warn);color:#241900}#cue.g{background:var(--good);color:#04150d}
 #cam.red::after{content:"";position:absolute;inset:0;border:10px solid var(--bad);pointer-events:none;animation:pu .5s infinite alternate}@keyframes pu{to{opacity:.45}}
 #cb{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}#cb button{margin:0}#cam.voice #bar,#cam.voice #pts,#cam.voice #low .dots{display:none}
-#vwB{margin-bottom:10px}body.focus #head,body.focus #sub,body.focus #acts,body.focus #camP,body.focus #exB,body.focus .day{display:none}body.focus #camH{font-size:30px;line-height:1.1}#seti{font-weight:700;color:var(--go);margin:0}
+#vwB{margin-bottom:10px}body.focus #head,body.focus #sub,body.focus #acts,body.focus #camP,body.focus #exB,body.focus .day{display:none}body.focus #camH{font-size:40px;line-height:1}#seti{font-weight:700;color:var(--go);margin:0}
 #lg{background:var(--bg);border-radius:var(--r);padding:12px 14px;margin-top:14px}#lg p{margin:0;font-weight:600}#lg label{margin-top:8px}
 .watch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.watch span{background:var(--bg);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:600}
 #res{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}.sc{display:flex;align-items:baseline;gap:10px;margin:12px 0}.sc b{font-size:60px;line-height:1;font-weight:800;letter-spacing:-.03em}.sc span{font-weight:600}
@@ -42,12 +43,11 @@ ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var
 <h1 id="head"></h1><p id="sub"></p><div id="acts"></div>
 <section><p id="seti"></p><h2 id="camH"></h2><p id="camP" data-t="camP"></p>
 <div id="exB"><label for="ex" data-t="exL"></label><select id="ex"></select></div><p id="lvl" style="margin:10px 0 4px;font-weight:600"></p><div class="watch" id="watch"></div><div id="vwB"><label for="vw" data-t="vwL"></label><select id="vw"><option value="0" data-t="vw0"></option><option value="1" data-t="vw1"></option></select></div><p class="mute" id="setup"></p>
-<div class="row"><div id="repB"><label for="reps" data-t="repL"></label><input id="reps" type="number" inputmode="numeric" min="1" max="30" value="8"></div>
-<div id="faceB"><label for="face" data-t="faceL"></label><select id="face"></select></div></div>
-<button class="go" id="start"></button><button id="ibr" data-t="ibrB"></button><button id="demo" data-t="demo"></button><label for="vo" data-t="voL"></label><select id="vo"><option value="1" data-t="vo1"></option><option value="0" data-t="vo0"></option></select><p class="mute" id="err" role="alert" style="margin-top:10px"></p>
-<div id="res" hidden></div><p class="mute" id="priv" data-t="priv"></p></section>
+<div id="repB"><label for="reps" data-t="repL"></label><input id="reps" type="number" inputmode="numeric" min="1" max="30" value="8"></div>
+<button class="go" id="start"></button><button id="ibr" data-t="ibrB"></button><button id="demo" data-t="demo"></button><p class="mute" id="err" role="alert" style="margin-top:10px"></p>
+<div id="res" hidden></div><p class="mute" id="safe" data-t="safe"></p><details id="opt"><summary data-t="opt"></summary><div id="faceB"><label for="face" data-t="faceL"></label><select id="face"></select></div><label for="vo" data-t="voL"></label><select id="vo"><option value="1" data-t="vo1"></option><option value="0" data-t="vo0"></option></select><p class="mute" id="priv" data-t="priv" style="margin-top:12px"></p></details></section>
 <section class="day"><h2 data-t="planT"></h2><p data-t="planP"></p><div class="days" id="days"></div>
-<label for="time" data-t="timeL"></label><input id="time" type="time"><button id="ics" data-t="ics"></button></section>
+<div id="times"></div><button id="ics" data-t="ics"></button></section>
 <section class="day"><h2 data-t="progT"></h2><p id="prog"></p><ul id="log"></ul></section>
 </main>
 <div id="cam" hidden><video id="v" playsinline muted></video><canvas id="cv"></canvas><div id="hud"><div id="cnt">0</div><div id="side"><button id="snd"></button><div id="pts"></div><div id="stk" hidden></div></div></div>
@@ -118,7 +118,7 @@ tPal:['Langsam strecken, nicht mitdrehen','Press out slowly, don’t let it twis
 sHard:['Vollgas','Go hard'],sEasy:['Locker','Easy'],sCarry:['Tragen, etwa 30 Meter','Carry, about 30 metres'],sRest:['Pause','Rest'],sSwing:['10 Swings, dann Pause','10 swings, then rest'],sPush:['8 Liegestütze, dann Pause','8 push-ups, then rest'],allD:['Geschafft','Finished'],resG:['{r} Wiederholungen mit der Stimme.','{r} reps with the voice coach.'],resT:['Intervalle geschafft.','Intervals finished.'],
 v0:['Handy hüfthoch abstellen, 2 bis 3 Meter Abstand, seitlich zur Kamera stehen. Kopf bis Füsse müssen im Bild sein.','Prop the phone at hip height, 2 to 3 metres away, and stand side-on. Head to feet must be in frame.'],
 v1:['Handy brusthoch abstellen, 2 Meter Abstand, zur Kamera schauen. Beide Hände müssen auch oben im Bild sein.','Prop the phone at chest height, 2 metres away, and face the camera. Both hands must stay in frame at the top.'],
-priv:['Das Video wird auf deinem Gerät ausgewertet und nicht gespeichert. Fehlerbilder verschwinden, wenn du den Coach schliesst. Die Hinweise sind grob: Rundrücken und Schmerzen erkennt die Kamera nicht. Übe neue Bewegungen zuerst leicht, schwere Sätze mit Ibrahim.','Video is analysed on your device and not saved. Mistake pictures are gone when you close the coach. Tips are rough: the camera cannot see a rounded back or pain. Learn new moves with light weight, and do heavy sets with Ibrahim.'],
+priv:['Das Video wird auf deinem Gerät ausgewertet und nicht gespeichert. Fehlerbilder verschwinden, wenn du den Coach schliesst.','Video is analysed on your device and not saved. Mistake pictures are gone when you close the coach.'],safe:['Rundrücken und Schmerzen erkennt die Kamera nicht. Übe neue Bewegungen zuerst leicht.','The camera cannot see a rounded back or pain. Practise new movements light first.'],opt:['Kamera, Stimme und Datenschutz','Camera, voice and privacy'],
 load:['Wird geladen …','Loading …'],eCam:['Kein Zugriff auf die Kamera. Erlaube sie in den Browser-Einstellungen und öffne die Seite über https.','No camera access. Allow it in your browser settings and open the page over https.'],eNet:['Die Bewegungserkennung konnte nicht geladen werden. Prüfe das Internet und versuche es nochmals.','Motion tracking could not load. Check your connection and try again.'],
 pos:['Geh in Position','Get into position'],go:['Los','Go'],frame:['Geh ganz ins Bild','Step fully into frame'],ready:['Bereit','Ready'],two:['Noch zwei','Two more'],good:['Sauber','Clean'],
 deep:['Etwas tiefer, wenn es schmerzfrei geht','A little deeper, if pain-free'],lock:['Arme oben ganz strecken','Reach full extension at the top'],fast:['Langsamer runter','Slower on the way down'],chest:['Brust höher','Chest up'],knee:['Knie weniger beugen, Hüfte nach hinten','Bend the knees less, push hips back'],tall:['Oberkörper aufrechter','Stay more upright'],even:['Beide Arme gleich hoch','Press both arms evenly'],
@@ -130,7 +130,7 @@ stk:['{n} sauber in Folge','{n} clean in a row'],scoreL:['von 100 Punkten Techni
 inR:['In Wdh. {l}','In rep {l}'],allC:['Kein Fehler erkannt. Beim nächsten Satz genau so.','No mistakes seen. Do the next set the same way.'],sendS:['Satz an Ibrahim senden','Send set to Ibrahim'],again:['Nächster Satz','Next set'],pt:['Technik {q}','form {q}'],
 mSet:['Hi Ibrahim, {x}: {r} Wdh., Technik {q} von 100.','Hi Ibrahim, {x}: {r} reps, form {q} out of 100.'],mFlt:['Fehler: ','Mistakes: '],
 res:['{r} Wiederholungen, {c} davon sauber.','{r} reps, {c} of them clean.'],tip:['Nächster Satz: ','Next set: '],rest:['Pause: {s} s','Rest: {s} s'],restE:['Pause vorbei. Nächster Satz.','Rest is over. Next set.'],
-planT:['Deine Trainingstage','Your training days'],planP:['Trag sie in deinen Kalender ein. Er erinnert dich eine Stunde und zehn Minuten vorher.','Add them to your calendar. It reminds you one hour and ten minutes before.'],timeL:['Uhrzeit','Time'],ics:['In den Kalender übernehmen','Add to calendar'],
+planT:['Deine Trainingstage','Your training days'],planP:['Diese Tage steuern „Heute wird trainiert“. Änderst du sie, passe auch deinen Kalender an.','These days decide when it says “Training today”. If you change them, update your calendar too.'],timeL:['Uhrzeit','Time'],ics:['In den Kalender übernehmen','Add to calendar'],
 progT:['Fortschritt','Progress'],prog:['Diese Woche {w} von {p}. Trainings insgesamt: {a}.','{w} of {p} this week. Total sessions: {a}.'],none:['Noch keine Sätze mit dem Coach.','No coached sets yet.'],bak:['Daten sichern','Back up data'],icsT:['Training','Training'],icsD:['Du gehst heute trainieren.','You are training today.']};
 const $=i=>document.getElementById(i);
 let S={lang:(navigator.language||'de').startsWith('de')?0:1,days:[2,5],time:'09:00',log:{},sets:[],since:null};
@@ -140,6 +140,9 @@ const t=(k,o={})=>T[k][S.lang].replace(/\{(\w)\}/g,(_,x)=>o[x]);
 const loc=()=>S.lang?'en-GB':'de-CH';
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+/* training days with their own time: {weekday: 'HH:MM'}, 0 = Sunday */
+if(!S.sched)S.sched=String(S.days)=='2,5'&&S.time=='09:00'?{0:'10:00',3:'12:00',5:'12:00'}:Object.fromEntries(S.days.map(d=>[d,S.time]));
+const days=()=>Object.keys(S.sched).map(Number);
 S.since??=key(new Date());
 let hush=0; // while a correction is being spoken, counting stays quiet
 function speak(s,cut,ms=0){if(S.mute||!('speechSynthesis'in window))return;const n=performance.now();if(!ms&&cut&&n<hush)return;hush=ms?n+ms:0;if(cut){speechSynthesis.cancel();va.pause()}const u=new SpeechSynthesisUtterance(s);u.lang=S.lang?'en-US':'de-DE';speechSynthesis.speak(u)}
@@ -154,25 +157,25 @@ function voice(n,txt,ms=0){if(!hasClip(n)){if(txt)speak(txt,1,ms);return 0}const
 const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}if(!unlock.ok){unlock.ok=1;va.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';va.play().catch(()=>{unlock.ok=0})}};
 const introOf=()=>{const x=sel();return String(x.key||'').startsWith('top-set')?'in-top':'in-'+x.ex};
 const wa=m=>'https://wa.me/'+COACH_WHATSAPP+'?text='+encodeURIComponent(m);
-function nextDay(){for(let i=1;i<8;i++){const d=add(new Date(),i);if(S.days.includes(d.getDay()))return d.toLocaleDateString(loc(),{weekday:'long'})+', '+S.time}return '–'}
-function missed(){for(let i=1;i<8;i++){const d=add(new Date(),-i),k=key(d);if(k<S.since)return false;if(S.log[k])return false;if(S.days.includes(d.getDay()))return true}return false}
+function nextDay(){const far=S.from>key(add(new Date(),1)),b0=far?add(new Date(S.from+'T12:00'),-1):new Date();for(let i=1;i<8;i++){const d=add(b0,i);if(S.sched[d.getDay()])return d.toLocaleDateString(loc(),far?{weekday:'long',day:'numeric',month:'long'}:{weekday:'long'})+', '+S.sched[d.getDay()]}return '–'}
+function missed(){for(let i=1;i<8;i++){const d=add(new Date(),-i),k=key(d);if(k<S.since||k<S.from)return false;if(S.log[k])return false;if(S.sched[d.getDay()])return true}return false}
 function set(st){const k=key(new Date());if(st)S.log[k]=st;else delete S.log[k];save();draw()}
 function draw(){
  document.documentElement.lang=S.lang?'en':'de';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=S.lang?'Deutsch':'English';
- const now=new Date(),st=S.log[key(now)],plan=S.days.includes(now.getDay()),A=$('acts');A.replaceChildren();
+ const now=new Date(),st=S.log[key(now)],plan=!!S.sched[now.getDay()]&&!(S.from>key(now)),A=$('acts');A.replaceChildren();
  const b=(k,f,c)=>{const e=document.createElement('button');e.textContent=t(k);e.className=c||'';e.onclick=f;A.append(e)},l=(k,h)=>{const e=document.createElement('a');e.className='btn';e.textContent=t(k);e.href=h;if(h[0]=='h'){e.target='_blank';e.rel='noopener'}A.append(e)};
  const go=()=>{set('go');unlock.ok=1;voice('start',t('hGo')+' '+t('sGo'))},no=()=>{set('short');speak(t('hShort')+' '+t('sShort'),1)};
  const H=(h,s,o)=>{$('head').textContent=t(h);$('sub').textContent=t(s,o)};
  if(st=='done'){H('hDone','sDone',{n:nextDay()});l('aMsg',wa(t('mDone')));b('aUndo',()=>set())}
  else if(st=='go'||st=='short'){b('aCam',()=>$('camH').scrollIntoView({behavior:'smooth'}),'go');H(st=='go'?'hGo':'hShort',st=='go'?'sGo':'sShort');b('aDone',()=>{set('done');speak(t('hDone'),1)});b('aProg',()=>parent.postMessage('closeCoach','*'));l('aMsg',wa(t('mGo')));b('aSick',()=>set('sick'))}
  else if(st=='sick'){H('hSick','sSick');l('aMsg',wa(t('mSick')));b('aUndo',()=>set())}
- else if(plan){H('hToday',missed()?'sMiss':'sToday',{t:S.time});b('aGo',go,'go');b('aNo',no);b('aSick',()=>set('sick'))}
+ else if(plan){H('hToday',missed()?'sMiss':'sToday',{t:S.sched[now.getDay()]});b('aGo',go,'go');b('aNo',no);b('aSick',()=>set('sick'))}
  else{H('hRest','sDone',{n:nextDay()});b('aAny',go)}
  const v=$('ex').value||'0-0';$('ex').replaceChildren(...LIST.map((l,i)=>{const g=document.createElement('optgroup');g.label=l.title;g.append(...l.items.map((x,j)=>new Option(EX[x.ex].n[S.lang],i+'-'+j)));return g}));$('ex').value=v;if($('ex').selectedIndex<0)$('ex').value='0-0';pick();
- $('days').replaceChildren(...[1,2,3,4,5,6,0].map(d=>{const e=document.createElement('button');e.textContent=new Date(2026,1,1+d).toLocaleDateString(loc(),{weekday:'short'}).slice(0,2);e.setAttribute('aria-pressed',S.days.includes(d));e.onclick=()=>{S.days=S.days.includes(d)?S.days.filter(x=>x!=d):[...S.days,d];save();draw()};return e}));
- $('time').value=S.time;$('ics').disabled=!S.days.length;
+ $('days').replaceChildren(...[1,2,3,4,5,6,0].map(d=>{const e=document.createElement('button');e.textContent=new Date(2026,1,1+d).toLocaleDateString(loc(),{weekday:'short'}).slice(0,2);e.setAttribute('aria-pressed',!!S.sched[d]);e.onclick=()=>{if(S.sched[d])delete S.sched[d];else S.sched[d]='12:00';save();draw()};return e}));
+ $('times').replaceChildren(...[1,2,3,4,5,6,0].filter(d=>S.sched[d]).map(d=>{const l=document.createElement('label'),i=document.createElement('input');l.className='dt';i.type='time';i.value=S.sched[d];i.onchange=()=>{if(i.value){S.sched[d]=i.value;save();draw()}};l.append(new Date(2026,1,1+d).toLocaleDateString(loc(),{weekday:'long'}),i);return l}));$('ics').disabled=!days().length;
  const mon=add(now,-((now.getDay()+6)%7));let w=0;for(let i=0;i<7;i++)if(S.log[key(add(mon,i))]=='done')w++;
- $('prog').textContent=t('prog',{w,p:S.days.length,a:Object.values(S.log).filter(x=>x=='done').length});
+ $('prog').textContent=t('prog',{w,p:days().length,a:Object.values(S.log).filter(x=>x=='done').length});
  $('log').replaceChildren(...(S.sets.length?S.sets.slice(-6).reverse().map(s=>new Date(s.d).toLocaleDateString(loc(),{day:'numeric',month:'short'})+' · '+EX[s.ex].n[S.lang]+' · '+(s.g?t(s.g=='t'?'resT':'resG',{r:s.r}):t('res',{r:s.r,c:s.c})+(s.q?' '+t('pt',{q:s.q})+'.':''))):[t('none')]).map(x=>{const e=document.createElement('li');e.textContent=x;return e}));
 }
 const sel=()=>{const[i,j]=$('ex').value.split('-');return LIST[i].items[j]};
@@ -181,12 +184,13 @@ const up=m=>{if(linked)parent.postMessage(m,'*')};
 function pick(reps){const it=sel(),id=effx(),E=EX[id];if(reps)$('reps').value=it.reps||8;
  $('camH').textContent=focus?EX[it.ex].n[S.lang]:t('camT');$('seti').textContent=focus&&seti?(seti.i<seti.n?t('setN',{i:seti.i+1,n:seti.n}):t('setX')):'';
  $('vo').value=S.vo==='0'?'0':'1';$('ibr').hidden=!hasClip(introOf());[introOf(),'two','last','slow','set',...(E.chk||[]).map(k=>clipOf(k))].forEach(load);
- $('vwB').hidden=it.ex!='squat';$('vw').value=S.vw?'1':'0';const fv=S.face||'user';$('face').replaceChildren(...['user','environment',...(E.l?[]:['off'])].map(v=>new Option(t(v=='user'?'fF':v=='off'?'fO':'fB'),v)));$('face').value=E.l&&fv=='off'?'user':fv;$('lvl').textContent=t('l'+E.l);$('demo').hidden=!DEMO[id];$('watch').hidden=!E.l;$('watch').replaceChildren(...(E.l?[...E.chk.map(k=>F[k].w[S.lang]),t('wRange'),...(E.ecc?[t('wTempo')]:[])]:[]).map(x=>{const e=document.createElement('span');e.textContent=x;return e}));$('setup').textContent=E.l?t('v'+E.view):E.tip?t(E.tip)+'.':'';$('repB').hidden=!!E.seg;$('priv').hidden=!E.l;$('start').textContent=t(E.l?'startC':'startV')}
+ $('vwB').hidden=it.ex!='squat';$('vw').value=S.vw?'1':'0';const fv=S.face||'user';$('face').replaceChildren(...['user','environment',...(E.l?[]:['off'])].map(v=>new Option(t(v=='user'?'fF':v=='off'?'fO':'fB'),v)));$('face').value=E.l&&fv=='off'?'user':fv;$('lvl').textContent=t('l'+E.l);$('demo').hidden=!DEMO[id];$('watch').hidden=!E.l;$('watch').replaceChildren(...(E.l?[...E.chk.map(k=>F[k].w[S.lang]),t('wRange'),...(E.ecc?[t('wTempo')]:[])]:[]).map(x=>{const e=document.createElement('span');e.textContent=x;return e}));$('setup').textContent=E.l?t('v'+E.view):E.tip?t(E.tip)+'.':'';$('repB').hidden=!!E.seg;$('safe').hidden=!E.l;$('start').textContent=t(E.l?'startC':'startV')}
 function dl(name,type,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
-$('ics').onclick=()=>{const c=['SU','MO','TU','WE','TH','FR','SA'],[h,m]=S.time.split(':').map(Number);let d=new Date();d.setHours(h,m,0,0);while(!S.days.includes(d.getDay())||d<new Date())d=add(d,1);
+$('ics').onclick=()=>{const c=['SU','MO','TU','WE','TH','FR','SA'],url='https://ibrahimkhalid410-cell.github.io/andi-program/';
  const f=x=>key(x).replace(/-/g,'')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00',al=n=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t('icsD'),'TRIGGER:-PT'+n+'M','END:VALARM'];
- dl('training.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coach//DE','BEGIN:VEVENT','UID:'+Date.now()+'@coach','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(d),'DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+S.days.map(x=>c[x]).join(','),'SUMMARY:'+t('icsT'),'DESCRIPTION:'+t('icsD'),...al(60),...al(10),'END:VEVENT','END:VCALENDAR',''].join('\r\n'))};
-$('lang').onclick=()=>{S.lang^=1;save();draw();up({type:'lang',lang:S.lang})};$('time').onchange=e=>{if(e.target.value){S.time=e.target.value;save();draw()}};$('ex').onchange=()=>{part=null;seti=null;pick(1);const x=sel();if(x.key)up({type:'at',sid:x.sid,key:x.key})};
+ const ev=days().flatMap(k=>{const[h,m]=S.sched[k].split(':').map(Number);let d=new Date();d.setHours(h,m,0,0);while(d.getDay()!=k||d<new Date()||S.from>key(d))d=add(d,1);return['BEGIN:VEVENT','UID:'+Date.now()+'-'+k+'@coach','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(d),'DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+c[k],'SUMMARY:'+t('icsT'),'DESCRIPTION:'+t('icsD')+' '+url,'URL:'+url,...al(60),...al(10),'END:VEVENT']});
+ dl('training.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Coach//DE',...ev,'END:VCALENDAR',''].join('\r\n'))};
+$('lang').onclick=()=>{S.lang^=1;save();draw();up({type:'lang',lang:S.lang})};$('ex').onchange=()=>{part=null;seti=null;pick(1);const x=sel();if(x.key)up({type:'at',sid:x.sid,key:x.key})};
 $('vo').onchange=e=>{S.vo=e.target.value;save();va.pause();pick()};$('ibr').onclick=()=>{if(!va.paused&&!va.ended){va.pause();hush=0;return}hush=0;unlock.ok=1;introDone=introOf();voice(introOf(),'',1)};
 $('vw').onchange=e=>{S.vw=+e.target.value;save();pick()};$('face').onchange=e=>{S.face=e.target.value;save()};
 
@@ -419,7 +423,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(stream|
 /* ---------- link to the main page ---------- */
 function go(at,reps){LIST.forEach((l,i)=>l.items.forEach((x,j)=>{if(at&&x.sid==at.sid&&x.key==at.key&&(!at.ex||x.ex==at.ex))$('ex').value=i+'-'+j}));part=null;pick(reps)}
 addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const m=e.data||{};
- if(m.type=='init'){linked=true;LIST=m.list;focus=m.focus;seti=m.set;S.lang=m.lang;document.body.classList.toggle('focus',focus);save();draw();go(m.at,1);scrollTo(0,0)}
+ if(m.type=='init'){linked=true;S.from=m.from;LIST=m.list;focus=m.focus;seti=m.set;S.lang=m.lang;document.body.classList.toggle('focus',focus);save();draw();go(m.at,1);scrollTo(0,0)}
  if(m.type=='at'){seti=m.set;pick()}
  if(m.type=='logged'){const L=$('lg'),n=$('nx');if(!L)return;L.hidden=false;L.replaceChildren();const it=sel(),el=(g,x,to=L)=>{const e=document.createElement(g);if(x!=null)e.textContent=x;to.append(e);return e};
   if(m.skip){el('p',t('logS'));return}
