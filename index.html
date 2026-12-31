@@ -472,7 +472,7 @@ return {F, render};
 })();
 
 
-const VERSION="2026-12-31", LS="andi-v2", LS_OLD="andi-4sessions-v1", LS_COACH="coach.v1", LS_PLAN="andi-plan-ok", WA="201005707565";
+const VERSION="2026-12-31b", LS="andi-v2", LS_OLD="andi-4sessions-v1", LS_COACH="coach.v1", LS_PLAN="andi-plan-ok", WA="201005707565";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store={get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }};
@@ -742,17 +742,19 @@ function showTick(){ const list=T[S.lang].ticks, msg=list[tickI++%list.length], 
 let at=null, frame=null;
 function nextStep(sid,after){ const s=sid?SESS.find(s=>s.id===sid):nextSess(); if(!s) return null; const j=after?s.all.findIndex(x=>x.key===after)+1:0; for(const x of [...s.all.slice(j),...s.all.slice(0,j)]){ const i=firstOpen(s,x); if(i>=0) return {s,x,i}; } return null; }
 const post=m=>frame?.contentWindow?.postMessage(m,"*");
+/* the coach loads once and stays in the background, so the camera is ready faster */
+function warmCoach(){ if(frame) return; frame=document.createElement("iframe"); frame.title="Coach"; frame.setAttribute("allow","camera; autoplay; fullscreen; screen-wake-lock"); frame.src="coach.html?v="+VERSION; $("#coachBox").replaceChildren(frame); }
 function openCoach(a){ const box=$("#coachBox"); if(box.classList.contains("on")||!PLAN) return; at=a||null; restEnd=0; $("#rest").classList.remove("on");
-  frame=document.createElement("iframe"); frame.title="Coach"; frame.setAttribute("allow","camera; autoplay; fullscreen; screen-wake-lock"); frame.src="coach.html?v="+VERSION;
-  box.replaceChildren(frame); box.classList.add("on"); document.body.style.overflow="hidden"; if(location.hash!=="#coach") history.pushState({coach:1},"","#coach"); }
-function closeCoach(back){ const T0=tm&&at?at:null; const box=$("#coachBox"); if(!box.classList.contains("on")) return; box.classList.remove("on"); box.replaceChildren(); frame=null; document.body.style.overflow=tm?"hidden":""; if(back!==false&&location.hash==="#coach") history.back(); render();
+  box.classList.add("on"); if(frame?.ready) sendInit(); else warmCoach(); document.body.style.overflow="hidden"; if(location.hash!=="#coach") history.pushState({coach:1},"","#coach"); }
+function closeCoach(back){ const T0=tm&&at?at:null; const box=$("#coachBox"); if(!box.classList.contains("on")) return; box.classList.remove("on"); post({type:"close"}); document.body.style.overflow=tm?"hidden":""; if(back!==false&&location.hash==="#coach") history.back(); render();
   if(tm){ const s=tmSess(); if(!s||isDone(s.id)) return closeTM(); if(T0){ const j=s.all.findIndex(x=>x.key===T0.key); tm.i=j<0?tmNext():j+1; if(j>=0&&firstOpen(s,s.all[j])<0) tm.i=tmNext(); } tm.e=null; tmDraw(); return; }
   if(at){ const el=$$("[data-ex]").find(e=>e.dataset.ex===at.sid+"|"+at.key); if(el){ el.closest("details.coll").open=true; el.open=true; setTimeout(()=>el.scrollIntoView({block:"center"}),60); } } }
 const item=(s,x,c)=>({sid:s.id,key:x.key,ex:c,name:x.n,reps:upper(x.reps)||8,uni:!!x.uni,rest:restSec(x.rest)});
 function info(s,x){ const i=firstOpen(s,x), n=rowsOf(s,x); return {i:i<0?n:i,n}; }
-addEventListener("message",e=>{ const m=e.data; if(!frame||e.source!==frame.contentWindow) return; if(m==="closeCoach") return closeCoach();
-  if(m?.type==="ready"){ const st=at||(()=>{ const g=nextStep(); return g?{sid:g.s.id,key:g.x.key,ex:coaches(g.x)[0]}:null; })(), g=st&&find(st.sid+"|"+st.key);
+function sendInit(){ const st=at||(()=>{ const g=nextStep(); return g?{sid:g.s.id,key:g.x.key,ex:coaches(g.x)[0]}:null; })(), g=st&&find(st.sid+"|"+st.key);
     post({type:"init",from:PLAN.firstDay||"",lang:S.lang==="de"?0:1,focus:!!at,at:st,set:g?.x?info(g.s,g.x):null,list:SESS.map(s=>({title:s.id+" · "+N(s.title),items:s.all.flatMap(x=>coaches(x).map(c=>item(s,x,c)))})).filter(l=>l.items.length)}); }
+addEventListener("message",e=>{ const m=e.data; if(!frame||e.source!==frame.contentWindow) return; if(m==="closeCoach") return closeCoach();
+  if(m?.type==="ready"){ frame.ready=true; if($("#coachBox").classList.contains("on")) sendInit(); }
   if(m?.type==="at"){ const {s,x}=find(m.sid+"|"+m.key); if(x){ if(at) at={sid:s.id,key:x.key}; post({type:"at",set:info(s,x)}); } }
   if(m?.type==="set"){ const {s,x}=find(m.sid+"|"+m.key); if(!x) return; if(isDone(s.id)) return post({type:"logged",skip:true});
     let i=firstOpen(s,x); if(i<0) i=rowsOf(s,x); if(m.g==="t"){ const n=rowsOf(s,x); for(let j=0;j<n;j++) setRow(s.id,x.key,j,{ok:true}); i=n-1; } else setRow(s.id,x.key,i,{r:String(m.r),ok:true,...(m.q?{q:m.q}:{})});
@@ -780,6 +782,7 @@ function tmNext(){ const s=tmSess(); for(let j=tm.i;j<s.all.length;j++) if(first
 function openTM(sid,push=true){ const s=SESS.find(x=>x.id===sid); if(!s||isDone(sid)) return; const fresh=!hasLog(S.cur[sid]?.log); cur(sid); tm={sid,i:0,e:null}; try{ ac??=new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); }catch(e){}
   $("#tm").hidden=false; $("#tm").insertBefore($("#rest"),$("#tmF")); document.body.style.overflow="hidden"; navigator.wakeLock?.request("screen").then(w=>{ tm?wl=w:w.release(); }).catch(()=>{});
   if(push&&location.hash!=="#training") history.pushState({tm:1},"","#training");
+  setTimeout(warmCoach,600);
   if(fresh&&push) playClip("start"); tmGo(fresh&&s.warm.length?0:tmNext()); }
 function closeTM(back=true){ if(!tm) return; tm=null; player.pause(); wl?.release().catch(()=>{}); wl=null; $("#tm").hidden=true; document.body.append($("#rest")); document.body.style.overflow=""; if(back&&location.hash==="#training") history.back(); render(); scrollTo(0,0); }
 function tmVals(s,x,i){ const r=row(s,x,i), p=i?row(s,x,i-1):{}, l=lastOf(x.base), a=advise(x); const w=r.w||p.w||a.w||l?.a[Math.min(i,l.a.length-1)]?.w||""; return {w:w===""?"":fmt(num(w)??w), r:r.r||upper(x.reps)||p.r||8}; }
