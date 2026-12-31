@@ -159,7 +159,6 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin:26px 0 0}
       <path d="M120 250 L280 250 L400 520 L0 520 Z"/><path d="M150 250 L80 520 M250 250 L320 520"/><path d="M95 360 L305 360"/><path d="M200 360 L200 520"/>
     </g>
     <path d="M110 250 L290 250" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
-    <circle class="ball" cx="300" cy="120" r="9" fill="#D8F04A"/><path d="M293 114 q7 6 14 0 M293 126 q7 -6 14 0" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" fill="none" class="ball"/>
   </svg>
   <div class="wrap">
     <div class="top"><span class="brand"><svg viewBox="0 0 262 452" aria-hidden="true"><use href="#ik"/></svg>Team Coach Ibrahim</span>
@@ -475,7 +474,7 @@ return {F, render};
 })();
 
 
-const VERSION="2026-12-31e", LS="andi-v2", LS_OLD="andi-4sessions-v1", LS_COACH="coach.v1", LS_PLAN="andi-plan-ok", WA="201005707565";
+const VERSION="2026-12-31f", LS="andi-v2", LS_OLD="andi-4sessions-v1", LS_COACH="coach.v1", LS_PLAN="andi-plan-ok", WA="201005707565";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store={get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }};
