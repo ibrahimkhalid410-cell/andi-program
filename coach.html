@@ -9,7 +9,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,system
 main{max-width:560px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;margin:0 -16px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:#0E0E10}header .sm{background:#fff2;border-color:#0000;color:#fff}h1,h2,#cnt,#cue,#pts{font-family:"Barlow Condensed",Barlow,sans-serif}
 header a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}
 h1{font-size:clamp(42px,12vw,56px);line-height:1;letter-spacing:0;margin:18px 0 10px;text-wrap:balance}h2{font-size:26px;line-height:1.1;margin:0 0 8px}p{margin:0 0 12px}
-#opt{margin-top:14px;border-top:1px solid var(--line)}#opt summary{padding:14px 0;font-weight:600;cursor:pointer}.dt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-weight:600}.dt input{width:auto;margin:0}#safe{margin:10px 0 0}section{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px;margin-top:16px}
+#opt{margin-top:14px;border-top:1px solid var(--line)}#opt summary{padding:14px 0;font-weight:600;cursor:pointer}.dt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-weight:600}.dt input{width:auto;margin:0}#safe{margin:10px 0 0}#diag{font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--mute)}section{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px;margin-top:16px}
 button,.btn{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:50px;border-radius:var(--r);border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:12px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:8px}
 button.go{background:var(--go);border-color:var(--go);color:#fff}button.sm{width:auto;min-height:44px;margin:0;padding:8px 14px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
@@ -46,7 +46,7 @@ ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var
 <div id="exB"><label for="ex" data-t="exL"></label><select id="ex"></select></div><p id="lvl" style="margin:10px 0 4px;font-weight:600"></p><div class="watch" id="watch"></div><div id="vwB"><label for="vw" data-t="vwL"></label><select id="vw"><option value="0" data-t="vw0"></option><option value="1" data-t="vw1"></option></select></div><p class="mute" id="setup"></p>
 <div id="repB"><label for="reps" data-t="repL"></label><input id="reps" type="number" inputmode="numeric" min="1" max="30" value="8"></div>
 <button class="go" id="start"></button><button id="ibr" data-t="ibrB"></button><button id="demo" data-t="demo"></button><p class="mute" id="err" role="alert" style="margin-top:10px"></p>
-<div id="res" hidden></div><p class="mute" id="safe" data-t="safe"></p><details id="opt"><summary data-t="opt"></summary><div id="faceB"><label for="face" data-t="faceL"></label><select id="face"></select></div><label for="vo" data-t="voL"></label><select id="vo"><option value="1" data-t="vo1"></option><option value="0" data-t="vo0"></option></select><p class="mute" id="priv" data-t="priv" style="margin-top:12px"></p></details></section>
+<div id="res" hidden></div><p class="mute" id="safe" data-t="safe"></p><details id="opt"><summary data-t="opt"></summary><div id="faceB"><label for="face" data-t="faceL"></label><select id="face"></select></div><label for="vo" data-t="voL"></label><select id="vo"><option value="1" data-t="vo1"></option><option value="0" data-t="vo0"></option></select><p class="mute" id="priv" data-t="priv" style="margin-top:12px"></p><p class="mute" style="margin:12px 0 2px;font-weight:600">Diagnose</p><pre id="diag"></pre></details></section>
 <section class="day"><h2 data-t="planT"></h2><p data-t="planP"></p><div class="days" id="days"></div>
 <div id="times"></div><button id="ics" data-t="ics"></button></section>
 <section class="day"><h2 data-t="progT"></h2><p id="prog"></p><ul id="log"></ul></section>
@@ -122,6 +122,7 @@ v1:['Handy brusthoch abstellen, 2 Meter Abstand, zur Kamera schauen. Beide Händ
 priv:['Das Video wird auf deinem Gerät ausgewertet und nicht gespeichert. Fehlerbilder verschwinden, wenn du den Coach schliesst.','Video is analysed on your device and not saved. Mistake pictures are gone when you close the coach.'],safe:['Rundrücken und Schmerzen erkennt die Kamera nicht. Übe neue Bewegungen zuerst leicht.','The camera cannot see a rounded back or pain. Practise new movements light first.'],opt:['Kamera, Stimme und Datenschutz','Camera, voice and privacy'],
 load:['Wird geladen …','Loading …'],eCam:['Kein Zugriff auf die Kamera. Erlaube sie in den Browser-Einstellungen und öffne die Seite über https.','No camera access. Allow it in your browser settings and open the page over https.'],eNet:['Die Bewegungserkennung konnte nicht geladen werden. Prüfe das Internet und versuche es nochmals.','Motion tracking could not load. Check your connection and try again.'],
 pos:['Geh in Position','Get into position'],go:['Los','Go'],frame:['Ich sehe dich gerade nicht ganz','I can’t see all of you right now'],nobody:['Ich sehe dich noch nicht','I can’t see you yet'],nobodyT:['Stell dich ganz ins Bild und sorge für Licht von vorne','Stand in the picture with light from the front'],back:['Geh einen Schritt zurück','Take a step back'],near:['Komm etwas näher','Come a bit closer'],
+heal:['Kamera startet neu','Restarting the camera'],healT:['Deine Wiederholungen bleiben','Your reps are kept'],
 low:['{p} fehlen unten im Bild','{p} are cut off at the bottom'],lowT:['Geh zurück oder kippe das Handy etwas nach unten','Step back or tilt the phone down a little'],hid:['{p} sind verdeckt','{p} are hidden'],hidT:['Stell das Handy so hin, dass nichts davor steht','Place the phone so nothing is in the way'],
 pS:['Schultern','Shoulders'],pA:['Arme','Arms'],pH:['Hüfte','Hips'],pK:['Knie','Knees'],pF:['Füsse','Feet'],loadP:['Coach wird geladen: {p} %','Loading coach: {p} %'],load1:['Das dauert nur beim ersten Mal','Only takes this long the first time'],load2:['Gleich bereit','Almost ready'],ready:['Bereit','Ready'],two:['Noch zwei','Two more'],good:['Sauber','Clean'],
 deep:['Etwas tiefer, wenn es schmerzfrei geht','A little deeper, if pain-free'],lock:['Arme oben ganz strecken','Reach full extension at the top'],fast:['Langsamer runter','Slower on the way down'],chest:['Brust höher','Chest up'],knee:['Knie weniger beugen, Hüfte nach hinten','Bend the knees less, push hips back'],tall:['Oberkörper aufrechter','Stay more upright'],even:['Beide Arme gleich hoch','Press both arms evenly'],
@@ -237,7 +238,7 @@ const CHECK={
 /* ---------- movement analysis ---------- */
 const DEG=180/Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const ang=(a,b,c)=>{const r=Math.abs(Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x))*DEG;return r>180?360-r:r};
-function analyzer(id){const E=EX[id],two=E.k=='front'||E.k=='press'||E.k=='elbows'||E.k=='fly';let f=null,rep=null,side=null,lost=0,armed=false,heel0=null,cave0=null,act={},best=0,n=0;
+function analyzer(id){const E=EX[id],two=E.k=='front'||E.k=='press'||E.k=='elbows'||E.k=='fly';let f=null,rep=null,side=null,lost=0,armed=false,top=0,hold=0,heel0=null,cave0=null,act={},best=0,n=0;
  const need=E.k=='front'?[11,12,23,24,25,26,27,28]:two?[11,12,13,14,15,16]:E.k=='elbow'?(E.line?[11,13,15,23,27]:[11,13,15]):E.k=='hip'&&E.l==1?[11,23,25]:[11,23,25,27];
  const pts=(lm,w,h)=>lm&&lm.map(q=>({x:q.x*w,y:q.y*h,v:q.visibility??1}));
  /* v = how sure the camera is about a point, e = how far outside the picture it may be */
@@ -280,18 +281,21 @@ function analyzer(id){const E=EX[id],two=E.k=='front'||E.k=='press'||E.k=='elbow
    else{m=E.k=='hip'?A(11+s,23+s,25+s):A(23+s,25+s,27+s);if(E.both&&ok(24-s,26-s,28-s))m=Math.min(m,A(24-s,26-s,28-s))}}
   if(E.inv)m=E.inv-m;
   lost=0;f=f==null?m:f*.5+m*.5;x.f=f;
-  if(!rep&&f>E.end&&x.hr!=null)heel0=heel0==null?x.hr:heel0*.9+x.hr*.1;
-  if(!rep&&f>E.end&&x.cave!=null)cave0=cave0==null?x.cave:cave0*.9+x.cave*.1;x.cave0=cave0??1;
+  /* personal upright position: if someone never quite reaches E.end, the line comes down a little */
+  if(!rep)top=Math.max(f,top-.05);const end=Math.min(E.end,Math.max(E.start+2,top-5));
+  if(!rep&&f>end&&x.hr!=null)heel0=heel0==null?x.hr:heel0*.9+x.hr*.1;
+  if(!rep&&f>end&&x.cave!=null)cave0=cave0==null?x.cave:cave0*.9+x.cave*.1;x.cave0=cave0??1;
   if(heel0!=null)x.heel=x.hr-heel0;
   const out={ready:true,p:Math.max(0,Math.min(1.15,(E.end-f)/(E.end-E.target)))};
-  if(!rep){if(f>E.end)armed=true;if(armed&&f<E.start)rep={t0:now,min:f,x,x0:x,lo:1e9,hi:-1e9,log:[],bad:new Set()};else return out}
+  if(!rep){hold=0;if(f>end)armed=true;if(armed&&f<E.start)rep={t0:now,last:f,min:f,x,x0:x,lo:1e9,hi:-1e9,log:[],bad:new Set()};else return out}
   if(now-rep.t0>12000){clear();armed=false;return out}
   if(f<rep.min){rep.min=f;rep.x=x}rep.log.push([now,f]);
   if(x.sl!=null){rep.lo=Math.min(rep.lo,x.sl);rep.hi=Math.max(rep.hi,x.sl)}
   /* live faults: must last a moment, so one shaky frame is not a red flag */
   out.on=[];out.fresh=[];
   for(const k of E.chk){const[ms,test]=CHECK[k],a=act[k]??={t:0};if(test(x,rep,E)){a.t||=now;if(now-a.t>=ms){out.on.push(k);if(!rep.bad.has(k)){rep.bad.add(k);out.fresh.push(k)}}}else a.t=0}
-  if(f>E.end){const r=rep;clear();
+  if(f>E.start&&f>=rep.last-1.2&&f<=rep.last+1.2)hold=hold||now;else hold=0;rep.last=f;
+  if(f>end||hold&&now-hold>1000&&rep.min<E.ignore){const r=rep;clear();armed=true;
    if(r.min>E.ignore){out.half=r.min<E.start-4&&now-r.t0>400;return out}
    const near=r.log.filter(q=>q[1]<r.min+8),a=near[0][0]-r.t0,b=now-near.at(-1)[0];
    const bad=[...r.bad];if(r.min>E.target)bad.push(E.short);else if(E.ecc&&(E.ecc=='in'?a:b)<(E.inv?150:E.k=='front'?200:450))bad.push('fast'); // inv: only part of the way is measured
@@ -317,6 +321,10 @@ const DEMO=(()=>{
 
 /* ---------- camera session ---------- */
 let fps=0,lastT=0;
+/* short diary of problems, to find out later what went wrong on this phone */
+const note=x=>{S.diag=[...(S.diag||[]),new Date().toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' '+String(x).slice(0,140)].slice(-14);save();showDiag()};
+const showDiag=()=>{const e=$('diag');if(e)e.textContent=[(kind||'-')+' · '+Math.round(fps)+'/s · '+(S.ms||'?')+' ms',...(S.diag||[]).slice().reverse()].join('\n')};
+addEventListener('error',e=>note('Fehler: '+e.message+' '+(e.lineno||'')));addEventListener('unhandledrejection',e=>note('Fehler: '+(e.reason?.message||e.reason)));
 let lmk=null,stream=null,run=0,wake=null,cur=null,restI=0,ac=null;
 /* The model file is kept on the phone (Cache), so it is only downloaded once.
    First visit: 'lite' (small, quick to load). 'full' (more precise) is fetched after a set and used from the next visit on, unless the phone is slow (S.lite). */
@@ -327,12 +335,13 @@ async function bytes(m,tell){const u=MODEL(m),c='caches'in window?await box():nu
  const b=new Uint8Array(n);let o=0;for(const x of a){b.set(x,o);o+=x.length}if(tell)pct=100;c?.put(u,new Response(b.slice())).catch(()=>{});return b}
 const make=(b,d)=>V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:b.slice(),delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.4,minPosePresenceConfidence:.4,minTrackingConfidence:.4});
 async function loadModel(){const lib=(async()=>{V??=await import(MP+'/vision_bundle.mjs');fs??=await V.FilesetResolver.forVisionTasks(MP+'/wasm')})();lib.catch(()=>{});
- let m='lite';if(!S.lite&&!S.cpu&&'caches'in window){const c=await box();if(await c?.match(MODEL('full')))m='full'}
- const b=await bytes(m,1);await lib;let err;for(const d of S.cpu?['CPU']:['GPU','CPU'])try{const l=await make(b,d);kind=m+' '+d;
+ let m='lite';if(fast()&&'caches'in window){const c=await box();if(await c?.match(MODEL('full')))m='full'}
+ const b=await bytes(m,1);await lib;let err;for(const d of S.cpu?['CPU']:['GPU','CPU'])try{const l=await make(b,d);kind=m+' '+d;showDiag();
   try{const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').fillRect(0,0,128,128);l.detectForVideo(c,performance.now())}catch{} // the first run is slow, get it over with
-  return lmk=l}catch(e){err=e}throw err}
+  return lmk=l}catch(e){err=e;note(m+' '+d+' startet nicht: '+(e?.message||e))}throw err}
 const model=()=>lmk?Promise.resolve(lmk):lmkP??=loadModel().finally(()=>{lmkP=null});
-const better=()=>{if(!S.lite&&!S.cpu&&kind.startsWith('lite')&&'caches'in window&&!navigator.connection?.saveData)setTimeout(()=>bytes('full').catch(()=>{}),4000)};
+const fast=()=>!S.lite&&!S.cpu&&S.ms>0&&S.ms<22;
+const better=()=>{if(fast()&&kind.startsWith('lite')&&'caches'in window&&!navigator.connection?.saveData)setTimeout(()=>bytes('full').catch(()=>{}),4000)};
 const LINES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[29,31],[27,31],[28,30],[30,32],[28,32]];
 function beep(a,b){if(S.mute||!ac)return;try{[a,b].forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.11;o.frequency.value=q;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+.1);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.1)})}catch{}}
 function cue(big,small,c){const e=$('cue');e.className=c||'';e.textContent=big;if(small){const s=document.createElement('small');s.textContent=(c=='r'?'🚩 ':'')+small;e.prepend(s)}}
@@ -345,7 +354,7 @@ $('snd').onclick=()=>{S.mute=!S.mute;save();sndL();if(S.mute)window.speechSynthe
 function count(n,goal){const e=$('cnt');e.textContent=n;if(goal){const s=document.createElement('small');s.textContent='/'+goal;e.append(s)}}
 function seen(p){const e=$('seen');e.hidden=!p;if(!p)return;const k=p.map(q=>q.n+q.ok).join();if(e.dataset.k!=k){e.dataset.k=k;e.replaceChildren(...p.map(q=>{const s=document.createElement('span');s.className=q.ok?'y':'';s.textContent=(q.ok?'✓ ':'')+t(q.n);return s}),document.createElement('small'))}e.lastChild.textContent=kind+' · '+Math.round(fps)+'/s'}
 function openCam(goal){seen(null);sndL();$('cam').className='';$('cam').hidden=false;count(0,goal);$('pts').textContent='';$('stk').hidden=true;$('dots').replaceChildren();$('fill').style.height=0;cue(t('load'))}
-function stop(){run++;stream?.getTracks().forEach(x=>x.stop());stream=null;$('v').srcObject=null;wake?.release?.().catch(()=>{});wake=null;$('cam').hidden=true;$('start').disabled=false}
+function stop(){run++;if(S.running){delete S.running;save()}showDiag();stream?.getTracks().forEach(x=>x.stop());stream=null;$('v').srcObject=null;wake?.release?.().catch(()=>{});wake=null;$('cam').hidden=true;$('start').disabled=false}
 const begin=()=>{clearInterval(restI);$('res').hidden=true;$('err').textContent='';try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}hush=0;unlock();return ++run};
 /* first set of an exercise: Ibrahim explains it, the countdown waits. A tap on the text skips it. */
 let introEnd=0;const intro=()=>{introEnd=0;const n=introOf();if(introDone!==n&&hasClip(n)){introDone=n;introEnd=performance.now()+voice(n,'',1)+300;return true}return false};let introDone='';
@@ -354,25 +363,40 @@ const goalN=()=>Math.min(30,Math.max(1,+$('reps').value||8));
 $('start').onclick=async()=>{const id=begin(),ex=effx(),face=$('face').value,goal=goalN();
  if(!EX[ex].l)return guide(ex,id,goal);
  $('start').disabled=true;$('err').textContent=t('load');if(!intro())speak(t('pos'),1);
- try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:face,width:{ideal:1280},height:{ideal:720}}});if(id!=run){s.getTracks().forEach(x=>x.stop());return}stream=s}catch{if(id==run){$('err').textContent=t('eCam');$('start').disabled=false}return}
+ try{const s=await camera(face);if(id!=run){s.getTracks().forEach(x=>x.stop());return}stream=s}catch(e){note('Kamera: '+(e?.name||e));if(id==run){$('err').textContent=t('eCam');$('start').disabled=false}return}
  const v=$('v'),cv=$('cv');v.srcObject=stream;v.className=cv.className=face=='user'?'mir':'';openCam(goal);
  const tick=setInterval(()=>{if(id!=run||lmk)return clearInterval(tick);if(performance.now()>=introEnd||pct<100)cue(pct<100?t('loadP',{p:pct}):t('load2'),pct<100?t('load1'):'')},150);
- try{await v.play();try{const tr=stream.getVideoTracks()[0],z=tr.getCapabilities?.().zoom;if(z&&z.min<1)await tr.applyConstraints({advanced:[{zoom:z.min}]})}catch{}await model()}catch(e){console.error(e);if(id==run){stop();$('err').textContent=t('eNet')}return}
+ try{await v.play();try{const tr=stream.getVideoTracks()[0],z=tr.getCapabilities?.().zoom;if(z&&z.min<1)await tr.applyConstraints({advanced:[{zoom:z.min}]})}catch{}await model()}catch(e){console.error(e);note('Start: '+(e?.message||e));if(id==run){stop();$('err').textContent=t('eNet')}return}
  if(id!=run)return;$('err').textContent='';try{wake=await navigator.wakeLock?.request('screen')}catch{}if(id!=run)return;
- let last=-1,k=0,sum=0,none=0,tried=false;
- session(ex,id,goal,()=>{if(v.currentTime==last||!v.videoWidth)return;last=v.currentTime;const now=performance.now(),lm=lmk.detectForVideo(v,now).landmarks?.[0];fps=fps*.9+100/Math.max(1,now-(lastT||now-33));lastT=now;
-  /* some phones find nobody with the graphics chip: check once with the processor and switch if that one does */
-  if(lm)none=0;else{none=none||now;if(!tried&&!S.cpu&&now-none>6000){tried=true;(async()=>{try{const c=await make(await bytes('lite'),'CPU');if(c.detectForVideo(v,performance.now()).landmarks?.[0]){const o=lmk;lmk=c;kind='lite CPU';S.cpu=true;save();o.close?.()}else c.close?.()}catch{}})()}}
-  /* too slow for live feedback: use the light model from the next set on */
-  if(++k>5&&k<=35){sum+=performance.now()-now;if(k==35&&sum/30>90&&!S.lite){S.lite=true;save();if(kind.startsWith('full')){const old=lmk;lmk=null;model().then(()=>old.close?.()).catch(()=>{lmk=old})}}}
-  return{lm,w:v.videoWidth,h:v.videoHeight}},face=='user')};
+ watch(ex,id,goal,face)};
+const camera=face=>navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:face,width:{ideal:1280},height:{ideal:720}}});
+/* Feeds the session with frames and repairs what can stop during a set: a paused or dead camera picture, or a crashed detector.
+   The reps so far stay, because only the source is replaced and not the session. */
+function watch(ex,id,goal,face){const v=$('v');let last=-1,ok=performance.now(),seenAt=ok,ran=0,busy=false,bad=0,k=0,sum=0,none=0,tried=false,fixes=0;S.running=ex;save();
+ const heal=async why=>{if(busy||id!=run)return;busy=true;fixes++;note(why+' ('+kind+')');cue(t('heal'),t('healT'),'a');
+  try{if(why.startsWith('Bild')){if(fixes%2)await v.play().catch(()=>{});await new Promise(r=>setTimeout(r,700));
+    if((v.currentTime==last||why=='Bild weg')&&id==run){const s=await camera(face);if(id!=run)return s.getTracks().forEach(x=>x.stop());stream?.getTracks().forEach(x=>x.stop());stream=s;v.srcObject=s;ends();await v.play()}}
+   else{if(fixes>1)S.cpu=true;else S.lite=true;save();const o=lmk;lmk=null;try{o?.close?.()}catch{}await model()}}
+  catch(e){note('Neustart ging nicht: '+(e?.message||e))}
+  finally{busy=false;bad=0;last=-1;ok=seenAt=performance.now()}};
+ const ends=()=>stream?.getVideoTracks().forEach(x=>{x.onended=()=>heal('Bild weg')});ends();
+ const dog=setInterval(()=>{if(id!=run)return clearInterval(dog);if(busy||document.hidden)return;const n=performance.now();if(n-seenAt>2500)heal('Bild steht');else if(n-ok>3000&&bad>5)heal('Erkennung steht')},500);
+ session(ex,id,goal,()=>{if(busy||!lmk||!v.videoWidth||v.currentTime==last)return;const now=performance.now();seenAt=now;
+  if(now-ran<Math.max(33,Math.min(120,sum/Math.max(1,k)*1.35)))return;ran=now;last=v.currentTime; // leave the phone some air, otherwise it gets hot and stutters
+  let lm;try{lm=lmk.detectForVideo(v,now).landmarks?.[0];ok=performance.now();bad=0}catch(e){if(!bad++)note('Erkennung: '+(e?.message||e));return}
+  const ms=performance.now()-now;fps=fps*.9+100/Math.max(1,now-(lastT||now-33));lastT=now;
+  if(k<200||ms<400){k++;sum+=ms;if(k>60){k/=2;sum/=2}}
+  if(k==40)S.ms=Math.round(sum/k);
+  /* some phones find nobody with the graphics chip: check once with the processor, and only if it has never worked here */
+  if(lm){none=0;if(!S.gpuOk&&kind.endsWith('GPU')){S.gpuOk=true;save()}}else{none=none||now;if(!tried&&!S.cpu&&!S.gpuOk&&now-none>9000){tried=true;(async()=>{try{const c=await make(await bytes('lite'),'CPU');if(c.detectForVideo(v,performance.now()).landmarks?.[0]){const o=lmk;lmk=c;kind='lite CPU';S.cpu=true;note('Wechsel auf CPU');o?.close?.()}else c.close?.()}catch(e){note('CPU-Test: '+(e?.message||e))}})()}}
+  return{lm,w:v.videoWidth,h:v.videoHeight}},face=='user')}
 $('demo').onclick=()=>{const id=begin(),ex=effx(),D=DEMO[ex];$('cv').className='';openCam(D.plan.length);const t0=performance.now();
  session(ex,id,D.plan.length,()=>{const s=(performance.now()-t0)/1000-4.2,i=Math.floor(s/3.1),u=s<0||i>=D.plan.length?0:(1-Math.cos(Math.min(1,(s%3.1)/2.7)*2*Math.PI))/2;return{lm:D.pose(u,D.plan[i]||''),w:720,h:1280}},false,true)};
 
 function session(ex,id,goal,frame,mir,demo){const E=EX[ex],A=analyzer(ex),cv=$('cv'),g=cv.getContext('2d'),v=$('v');let born=performance.now();
  let okT=0,okLast=0,saidT=-1e9,told=9,seeSaid='',live=false,isLost=false,lostSaid=-1e9,streak=0,same={},heavy=false,holdUntil=0,flash=0,saidAt={},snaps={},wasOn=false;
  (function loop(){if(id!=run)return;requestAnimationFrame(loop);
-  let fr;try{if(!lmk&&!demo)return;fr=frame()}catch(e){console.error(e);return}if(!fr)return;const{lm,w,h}=fr,now=performance.now();if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+  const fr=frame();if(!fr)return;const{lm,w,h}=fr,now=performance.now();if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
   if(!live){paint(g,lm,w,h,[]);if(!demo&&now<introEnd){born=now;cue(t('ibrX'),t('ibrS'));return}const q=A.see(lm,w,h),old=now-born;let s=q.m;if(!demo)seen(q.parts);
    /* a short flicker does not restart the countdown */
    if(s&&okT&&now-okLast<700)s='';else if(!s)okLast=now;
@@ -463,6 +487,8 @@ addEventListener('message',e=>{if(e.source!==parent||parent===window)return;cons
    else{b.textContent=m.next?t('nextX',{x:m.next.name}):t('allX');b.onclick=()=>parent.postMessage('closeCoach','*')}
    n.before(b)}}});
 save();draw();pick(1);if(parent!==window)parent.postMessage({type:'ready'},'*');
+/* still marked as running: the phone closed the page during a set. Use the light model from now on. */
+if(S.running){S.lite=true;note('Seite wurde im Satz beendet: '+S.running);delete S.running;save()}showDiag();
 /* load the camera model right away, before anyone taps Start */
 setTimeout(()=>model().catch(()=>{}),300);
 </script></body></html>

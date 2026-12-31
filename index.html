@@ -472,7 +472,7 @@ return {F, render};
 })();
 
 
-const VERSION="2026-12-31b", LS="andi-v2", LS_OLD="andi-4sessions-v1", LS_COACH="coach.v1", LS_PLAN="andi-plan-ok", WA="201005707565";
+const VERSION="2026-12-31c", LS="andi-v2", LS_OLD="andi-4sessions-v1", LS_COACH="coach.v1", LS_PLAN="andi-plan-ok", WA="201005707565";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store={get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }};
